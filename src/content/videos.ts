@@ -1,19 +1,22 @@
-import { img } from "@/content/gallery";
-
 /**
  * Founder and team videos ("Meet the people behind Resto").
  *
- * Add the files to `public/videos/` (MP4/H.264) and set `src`, e.g.
- * `src: "/videos/founder-message.mp4"`. Until then the card shows its poster
- * with "Video coming soon".
+ * Files live in `public/videos/` (MP4/H.264). Leave `src` undefined to show
+ * the poster with "Video coming soon".
  */
 export const videoStories = {
   founder: {
-    src: undefined as string | undefined,
-    poster: img("/images/team/founder.jpg"),
+    src: "/videos/founder-message.mp4" as string | undefined,
+    poster: {
+      src: "/videos/founder-message-poster.jpg",
+      alt: "S Das, founder of Resto Consultancy, in a restaurant kitchen",
+    },
   },
   team: {
-    src: undefined as string | undefined,
-    poster: img("/images/team/chef-brigade-2.jpg"),
+    src: "/videos/team-at-work.mp4" as string | undefined,
+    poster: {
+      src: "/videos/team-at-work-poster.jpg",
+      alt: "Suto Café, a franchise outlet set up with Resto Consultancy",
+    },
   },
 };
