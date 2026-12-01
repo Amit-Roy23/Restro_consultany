@@ -4,6 +4,8 @@ import {
   AnimatePresence,
   type MotionValue,
   motion,
+  useMotionTemplate,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -26,46 +28,15 @@ import { VideoSlot } from "@/components/ui/VideoSlot";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 import type { ImageAsset } from "@/types";
-import { ImageReveal } from "@/components/ui/ImageReveal";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useIntro } from "@/components/layout/IntroProvider";
 import { useContent } from "@/i18n/LanguageProvider";
 import { languages } from "@/i18n/languages";
 
-/**
- * Floating photo collage around the headline. Order matches
- * `heroContent.images`. `drift` is how far (px) each photo travels outward
- * while the visitor scrolls through the hero.
- */
-const collage: { className: string; drift: [number, number] }[] = [
-  {
-    className:
-      "left-[22%] top-0 hidden h-[15vh] w-[18vw] max-w-[300px] md:block lg:left-[24%]",
-    drift: [-60, -260],
-  },
-  {
-    className: "left-0 top-[30%] hidden h-[44vh] w-[14vw] max-w-[240px] lg:block",
-    drift: [-320, -40],
-  },
-  {
-    className: "right-0 top-[24%] hidden h-[34vh] w-[15vw] max-w-[260px] lg:block",
-    drift: [320, -80],
-  },
-  {
-    className: "-bottom-[8vh] left-[5%] hidden h-[22vh] w-[15vw] max-w-[260px] lg:block",
-    drift: [-260, 160],
-  },
-  {
-    className: "-bottom-[6vh] right-[3%] hidden h-[24vh] w-[19vw] max-w-[320px] lg:block",
-    drift: [260, 200],
-  },
-];
-
 export function Hero() {
   const { hero: heroContent, biz } = useContent();
   const { lead } = biz;
-  const { eyebrow, headline, description, stats, scrollLabel, images, showcase } =
-    heroContent;
+  const { eyebrow, headline, description, stats, scrollLabel, showcase } = heroContent;
 
   const sectionRef = useRef<HTMLElement>(null);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -85,7 +56,7 @@ export function Hero() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  // A light spring so the collage and showcase glide rather than track the
+  // A light spring so the backdrop and showcase glide rather than track the
   // scroll position frame-for-frame.
   const progress = useSpring(scrollYProgress, {
     stiffness: 160,
@@ -115,23 +86,10 @@ export function Hero() {
         className={cn(
           "grain flex flex-col overflow-hidden",
           animate ? "sticky top-0 h-svh" : "relative min-h-[100svh]",
-          "bg-[radial-gradient(ellipse_70%_55%_at_85%_10%,rgba(217,120,42,0.20),transparent_65%),radial-gradient(ellipse_60%_60%_at_0%_100%,rgba(150,70,35,0.22),transparent_70%),radial-gradient(ellipse_at_center,#1c1612,var(--background)_75%)]",
+          "bg-background",
         )}
       >
-        {/* Floating photo collage */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {images.map((image, index) => (
-            <CollagePhoto
-              key={image.src}
-              image={image}
-              index={index}
-              className={collage[index]?.className}
-              drift={collage[index]?.drift ?? [0, 0]}
-              progress={progress}
-              animate={animate}
-            />
-          ))}
-        </div>
+        <Backdrop progress={progress} animate={animate} />
 
         <motion.div
           style={
@@ -139,9 +97,27 @@ export function Hero() {
           }
           className="flex flex-1 flex-col"
         >
-          <Container className="flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-height)+3rem)] pb-28 text-center md:pt-[calc(var(--nav-height)+5rem)] lg:pb-32">
+          <Container className="relative flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-height)+2rem)] pb-10 text-center md:pt-[calc(var(--nav-height)+2.5rem)] lg:pb-8">
             <Reveal delay={0.05}>
-              <SectionLabel className="justify-center">{eyebrow}</SectionLabel>
+              <p className="flex items-center justify-center gap-3 eyebrow text-[0.65rem] text-foreground/70 md:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-12 bg-gradient-to-r from-transparent to-accent/70 sm:block"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden size-1.5 shrink-0 rotate-45 bg-accent sm:block"
+                />
+                {eyebrow}
+                <span
+                  aria-hidden="true"
+                  className="hidden size-1.5 shrink-0 rotate-45 bg-accent sm:block"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px w-12 bg-gradient-to-l from-transparent to-accent/70 sm:block"
+                />
+              </p>
             </Reveal>
 
             <motion.h1
@@ -149,7 +125,7 @@ export function Hero() {
               aria-label={headline
                 .map((line) => line.map((part) => part.text).join(""))
                 .join(" ")}
-              className="mt-6 max-w-[14ch] text-hero font-semibold sm:max-w-none"
+              className="mt-5 max-w-[14ch] text-hero font-semibold sm:max-w-none"
               initial={reduceMotion ? false : "hidden"}
               animate={done ? "visible" : "hidden"}
               variants={{
@@ -160,7 +136,7 @@ export function Hero() {
                 <span
                   key={lineIndex}
                   aria-hidden="true"
-                  className="-mb-[0.1em] block overflow-hidden pb-[0.1em]"
+                  className="reveal-mask -mb-[0.1em] block overflow-hidden pb-[0.1em]"
                 >
                   <motion.span
                     className="block origin-bottom-left"
@@ -190,13 +166,13 @@ export function Hero() {
               ))}
             </motion.h1>
 
-            <Reveal delay={0.55} className="mt-7 max-w-2xl">
+            <Reveal delay={0.55} className="mt-6 max-w-2xl">
               <p className="text-base text-pretty text-muted md:text-lg">{description}</p>
             </Reveal>
 
             <Reveal
               delay={0.7}
-              className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+              className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
             >
               <Magnetic className="w-full sm:w-auto">
                 <button
@@ -225,7 +201,7 @@ export function Hero() {
               </button>
             </Reveal>
 
-            <Reveal delay={0.8} className="mt-7 flex flex-col items-center gap-2">
+            <Reveal delay={0.8} className="mt-6 flex flex-col items-center gap-2">
               <p className="inline-flex items-center gap-2.5 rounded-full border border-foreground/10 bg-background/50 py-2 pr-5 pl-3 text-sm text-foreground/85 backdrop-blur-md">
                 <span className="grid size-7 place-items-center rounded-full bg-accent/15 text-accent">
                   <Languages className="size-4" aria-hidden="true" />
@@ -236,10 +212,13 @@ export function Hero() {
               <p className="max-w-sm text-xs text-muted">{lead.languagesNote}</p>
             </Reveal>
 
-            <Reveal delay={0.85} className="mt-10 w-full max-w-xl">
-              <dl className="grid grid-cols-3 divide-x divide-border border-y border-border">
+            <Reveal
+              delay={0.85}
+              className="mt-8 w-full max-w-xl [@media(min-width:1024px)_and_(max-height:820px)]:hidden"
+            >
+              <dl className="grid grid-cols-3 divide-x divide-foreground/10 border-y border-foreground/10">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col-reverse gap-1 px-2 py-5">
+                  <div key={stat.label} className="flex flex-col-reverse gap-1 px-2 py-4">
                     <dt className="eyebrow text-muted">{stat.label}</dt>
                     <dd className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
                       {stat.value}
@@ -254,17 +233,12 @@ export function Hero() {
                 video={showcase.video}
                 poster={showcase.videoPoster}
                 tiles={showcase.tiles}
-                className="mt-14 aspect-[16/10] w-full overflow-hidden rounded-lg"
+                className="mt-12 aspect-[16/10] w-full overflow-hidden rounded-2xl ring-1 ring-foreground/10"
               />
             )}
           </Container>
 
-          <div className="absolute inset-x-0 bottom-6 hidden flex-col items-center gap-3 text-muted [@media(min-width:768px)_and_(min-height:980px)]:flex">
-            <span className="eyebrow text-[0.65rem]">{scrollLabel}</span>
-            <span className="relative h-10 w-px overflow-hidden bg-border">
-              <span className="absolute inset-0 animate-scroll-cue bg-accent motion-reduce:animate-none" />
-            </span>
-          </div>
+          <PlacesTicker label={scrollLabel} />
         </motion.div>
 
         {/* Showcase frame that rises and grows to fill the screen (desktop only) */}
@@ -346,52 +320,6 @@ function RotatingLanguage({ play }: { play: boolean }) {
   );
 }
 
-type CollagePhotoProps = {
-  image: ImageAsset;
-  index: number;
-  className?: string;
-  drift: [number, number];
-  progress: MotionValue<number>;
-  animate: boolean;
-};
-
-function CollagePhoto({
-  image,
-  index,
-  className,
-  drift,
-  progress,
-  animate,
-}: CollagePhotoProps) {
-  const x = useTransform(progress, [0, 0.5], [0, drift[0]]);
-  const y = useTransform(progress, [0, 0.5], [0, drift[1]]);
-  const opacity = useTransform(progress, [0.1, 0.45], [1, 0]);
-
-  return (
-    <motion.div
-      style={animate ? { x, y, opacity } : undefined}
-      className={cn("absolute", className)}
-    >
-      <ImageReveal
-        delay={0.1 + index * 0.1}
-        className="absolute inset-0 rounded-xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
-      >
-        <Image
-          src={image.src}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 22vw, 30vw"
-          className="object-cover opacity-90 brightness-[0.95] contrast-[1.06] saturate-[0.88]"
-          preload={index === 0}
-        />
-        {/* Navy grade + gold hairline so mixed photos read as one set */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-[rgba(217,120,42,0.08)]" />
-        <div className="absolute inset-0 rounded-[inherit] ring-1 ring-gold/30 ring-inset" />
-      </ImageReveal>
-    </motion.div>
-  );
-}
-
 /** Showreel video when available, otherwise a mosaic of project photos. */
 function Showcase({
   video,
@@ -425,6 +353,158 @@ function Showcase({
           </div>
         }
       />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Backdrop: typography-first, no photos                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Warm light, a fine architectural grid that fades out from the centre,
+ * a cursor-following spotlight (desktop) and quiet edge labels. Moves a
+ * little with the scroll so it settles back as the showreel rises.
+ */
+function Backdrop({
+  progress,
+  animate,
+}: {
+  progress: MotionValue<number>;
+  animate: boolean;
+}) {
+  const gridY = useTransform(progress, [0, 0.6], [0, -120]);
+  const gridScale = useTransform(progress, [0, 0.6], [1, 1.12]);
+  const fade = useTransform(progress, [0.05, 0.45], [1, 0]);
+
+  // Cursor spotlight, as a percentage of the hero box.
+  const mx = useMotionValue(50);
+  const my = useMotionValue(42);
+  const spotlight = useMotionTemplate`radial-gradient(600px circle at ${mx}% ${my}%, rgba(217,120,42,0.13), transparent 60%)`;
+
+  useEffect(() => {
+    if (!animate) return;
+    const onMove = (event: PointerEvent) => {
+      mx.set((event.clientX / window.innerWidth) * 100);
+      my.set((event.clientY / window.innerHeight) * 100);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [animate, mx, my]);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Warm light */}
+      <div className="absolute -top-[30%] left-1/2 h-[90%] w-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,120,42,0.20),transparent)] motion-safe:animate-breathe" />
+      <div className="absolute -bottom-[30%] -left-[15%] h-[70%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgba(150,70,35,0.28),transparent)] [--gx:6%] [--gy:-5%] motion-safe:animate-glow" />
+      <div className="absolute -right-[15%] -bottom-[25%] h-[65%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(207,162,94,0.14),transparent)] [--gx:-6%] [--gy:-4%] motion-safe:animate-glow motion-safe:[animation-delay:-9s]" />
+
+      {/* Architectural grid */}
+      <motion.div
+        style={animate ? { y: gridY, scale: gridScale, opacity: fade } : undefined}
+        className="absolute -inset-x-10 -inset-y-20 bg-[linear-gradient(to_right,rgba(243,237,228,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,237,228,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,black,transparent)] [background-size:72px_72px] md:[background-size:96px_96px]"
+      />
+      {/* Two "plan" circles, like a compass on a drawing */}
+      <motion.svg
+        style={animate ? { opacity: fade } : undefined}
+        viewBox="0 0 1000 1000"
+        className="absolute top-1/2 left-1/2 hidden size-[min(110vh,1100px)] -translate-x-1/2 -translate-y-1/2 md:block"
+      >
+        <circle
+          cx="500"
+          cy="500"
+          r="420"
+          fill="none"
+          stroke="rgba(217,120,42,0.16)"
+          strokeWidth="1"
+        />
+        <circle
+          cx="500"
+          cy="500"
+          r="470"
+          fill="none"
+          stroke="rgba(243,237,228,0.08)"
+          strokeWidth="1"
+          strokeDasharray="2 10"
+          className="origin-center motion-safe:animate-[spin_120s_linear_infinite]"
+        />
+      </motion.svg>
+
+      {animate && (
+        <motion.div style={{ background: spotlight }} className="absolute inset-0" />
+      )}
+
+      {/* Quiet edge labels */}
+      <motion.div
+        style={animate ? { opacity: fade } : undefined}
+        className="absolute inset-y-0 left-6 hidden items-center xl:flex"
+      >
+        <span className="flex rotate-180 items-center gap-4 eyebrow text-[0.65rem] text-foreground/40 [writing-mode:vertical-rl]">
+          <span className="h-16 w-px bg-foreground/20" />
+          Est. 2011
+        </span>
+      </motion.div>
+      <motion.div
+        style={animate ? { opacity: fade } : undefined}
+        className="absolute inset-y-0 right-6 hidden items-center xl:flex"
+      >
+        <span className="flex items-center gap-4 eyebrow text-[0.65rem] text-foreground/40 [writing-mode:vertical-rl]">
+          Resto Consultancy
+          <span className="h-16 w-px bg-foreground/20" />
+        </span>
+      </motion.div>
+
+      <div className="grain absolute inset-0" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+    </div>
+  );
+}
+
+/** Cities and countries we work in, gliding along the bottom edge. */
+const PLACES = [
+  "Kolkata",
+  "Delhi",
+  "Mumbai",
+  "Bengaluru",
+  "Guwahati",
+  "Hyderabad",
+  "Dhaka",
+  "Dubai",
+  "Maldives",
+  "Bangkok",
+  "Doha",
+  "Riyadh",
+  "Kathmandu",
+  "Jakarta",
+  "Copenhagen",
+];
+
+function PlacesTicker({ label }: { label: string }) {
+  const row = [...PLACES, ...PLACES];
+  return (
+    <div className="relative flex shrink-0 items-center gap-6 border-t border-foreground/10 bg-background/40 py-3.5 backdrop-blur-sm">
+      <span className="hidden shrink-0 items-center gap-2 pl-6 eyebrow text-[0.6rem] text-muted md:flex lg:pl-10">
+        <span className="relative h-6 w-px overflow-hidden bg-foreground/15">
+          <span className="absolute inset-0 animate-scroll-cue bg-accent motion-reduce:animate-none" />
+        </span>
+        {label}
+      </span>
+      <div
+        aria-hidden="true"
+        className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]"
+      >
+        <div className="flex w-max animate-marquee items-center gap-8 [animation-duration:60s] motion-reduce:animate-none">
+          {row.map((place, index) => (
+            <span
+              key={`${place}-${index}`}
+              className="flex items-center gap-8 font-display text-sm tracking-[0.18em] text-foreground/45 uppercase"
+            >
+              {place}
+              <span className="size-1 rotate-45 bg-accent/60" />
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

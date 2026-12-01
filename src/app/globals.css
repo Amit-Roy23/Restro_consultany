@@ -193,6 +193,11 @@
     }
   }
 
+  /* Home hero headline: Indian scripts are taller, so a little smaller. */
+  html[data-script]:not([data-script="latin"]) #hero-heading {
+    font-size: clamp(2.3rem, 1.2rem + 3.8vw, 5rem) !important;
+  }
+
   /* Scripts with long words: smaller display headings so lines don't pile up. */
   html[data-script="tamil"],
   html[data-script="malayalam"] {
