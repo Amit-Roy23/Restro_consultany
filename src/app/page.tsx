@@ -6,6 +6,7 @@ import { TeamSection } from "@/components/sections/biz/TeamSection";
 import { VideoStories } from "@/components/sections/biz/VideoStories";
 import { VisionSection } from "@/components/sections/biz/VisionSection";
 import { WhySection } from "@/components/sections/biz/WhySection";
+import { InteriorsTeaser } from "@/components/sections/interiors/InteriorsExterior";
 import { AboutSection } from "@/components/sections/home/AboutSection";
 import { AskSection } from "@/components/sections/home/AskSection";
 import { Clients } from "@/components/sections/home/Clients";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <VisionSection />
       <Services />
       <MoreWays />
+      <InteriorsTeaser />
       <Projects />
       <Clients />
       <BrandPartners />

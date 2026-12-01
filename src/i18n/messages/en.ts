@@ -592,6 +592,219 @@ export const en = {
       call: "Call us",
       close: "Close",
     },
+    interiors: {
+      nav: "Interiors & Exterior",
+      brand: "RESTRO",
+      name: "Interiors & Exterior",
+      tagline: "Premium design for your restaurant",
+      disciplines: [
+        "Construction",
+        "Interior Design",
+        "Commercial Kitchen Setup",
+        "Layout & Workflow",
+      ],
+      promise: "From concept to opening — one coordinated partner.",
+      explore: "Explore Interiors & Exterior",
+      who: {
+        label: "Who we are",
+        title: "Design, construction and setup — together.",
+        body: [
+          "RESTRO INTERIORS & EXTERIOR brings restaurant design, construction and setup services together for cafés, restaurants, cloud kitchens and hospitality spaces. We focus on the connection between guest experience, practical operations and a distinctive brand environment.",
+          "From the first concept discussion to kitchen planning, interior fit-out and project coordination, our aim is to help clients shape spaces that look professional and work efficiently.",
+        ],
+        highlights: [
+          {
+            title: "End-to-End Support",
+            body: "Concept, planning, construction, interiors and kitchen setup.",
+          },
+          {
+            title: "Hospitality Focus",
+            body: "Guest comfort, staff movement and operational workflow.",
+          },
+        ],
+      },
+      foundation: {
+        label: "Our foundation",
+        title: "Vision, Mission & Core Values",
+        visionLabel: "Vision",
+        vision:
+          "To be a trusted restaurant design and build partner, creating inspiring, efficient and memorable hospitality spaces.",
+        missionLabel: "Mission",
+        mission:
+          "To deliver practical and premium restaurant solutions through thoughtful design, quality-focused execution and coordinated project support.",
+        values: [
+          { title: "Quality", body: "Thoughtful materials and workmanship." },
+          { title: "Integrity", body: "Clear communication and coordination." },
+          { title: "Innovation", body: "Fresh ideas shaped around each concept." },
+          {
+            title: "Customer Focus",
+            body: "Decisions centred on client and guest needs.",
+          },
+        ],
+      },
+      servicesLabel: "What we build",
+      services: [
+        {
+          label: "Kitchen solutions",
+          title: "Commercial Kitchen Setup",
+          intro:
+            "A professional kitchen is the operational heart of every restaurant. We help plan kitchen spaces around menu requirements, equipment, service volume, hygiene and safe movement.",
+          points: [
+            {
+              title: "Kitchen Planning",
+              body: "Section-wise zoning for receiving, storage, preparation, cooking, plating and wash-up.",
+            },
+            {
+              title: "Equipment Selection",
+              body: "Planning for cooking ranges, refrigeration, preparation and washing equipment.",
+            },
+            {
+              title: "Ventilation & Utilities",
+              body: "Coordination considerations for exhaust, HVAC, power, water and drainage.",
+            },
+            {
+              title: "Workflow & Hygiene",
+              body: "Layouts designed to support clean, logical and efficient operations.",
+            },
+          ],
+        },
+        {
+          label: "Construction & fit-out",
+          title: "Restaurant Construction",
+          intro:
+            "From site preparation to finishing, restaurant construction requires careful sequencing and coordination. We support project planning and execution across key civil and fit-out activities.",
+          points: [
+            {
+              title: "Civil & Structural Work",
+              body: "Site preparation and construction coordination.",
+            },
+            {
+              title: "MEP Coordination",
+              body: "Electrical, plumbing, drainage and HVAC interfaces.",
+            },
+            {
+              title: "Interior Fit-Out",
+              body: "Partitions, ceilings, flooring, finishes and installation.",
+            },
+            {
+              title: "Site Supervision",
+              body: "Progress reviews, coordination and quality checks.",
+            },
+          ],
+        },
+        {
+          label: "Interior design",
+          title: "Restaurant Interiors & Dining Spaces",
+          intro:
+            "Create a welcoming atmosphere that reflects the restaurant's identity. We consider layout, lighting, furniture, finishes and details as one connected guest experience.",
+          points: [
+            {
+              title: "Dining Layout",
+              body: "Comfortable seating, table spacing and circulation.",
+            },
+            {
+              title: "Lighting & Ambience",
+              body: "Mood-setting and functional lighting.",
+            },
+            {
+              title: "Walls & Finishes",
+              body: "Feature walls, panels and durable surfaces.",
+            },
+            {
+              title: "Furniture & Décor",
+              body: "Furniture and styling aligned to the concept.",
+            },
+          ],
+        },
+        {
+          label: "Planning",
+          title: "Kitchen Layout & Space Planning",
+          intro:
+            "A well-planned restaurant balances front-of-house ambience with back-of-house performance. Layouts should support efficient movement, smart space use and clear service flow.",
+          points: [
+            {
+              title: "Front of House",
+              body: "Entrance, waiting, dining, counter and guest circulation.",
+            },
+            {
+              title: "Back of House",
+              body: "Kitchen sections, storage, wash-up and staff movement.",
+            },
+            {
+              title: "Service Flow",
+              body: "Clear routes for food dispatch, clearing and replenishment.",
+            },
+            {
+              title: "Space Utilisation",
+              body: "Practical zoning that makes the most of the available area.",
+            },
+          ],
+        },
+      ],
+      process: {
+        label: "Delivery",
+        title: "Our Project Process",
+        steps: [
+          {
+            title: "Consultation",
+            body: "Understand the concept, requirements, site and budget.",
+          },
+          {
+            title: "Design & Planning",
+            body: "Prepare space plans, kitchen workflow and design direction.",
+          },
+          {
+            title: "Selection",
+            body: "Review materials, finishes and kitchen equipment.",
+          },
+          {
+            title: "Construction & Fit-Out",
+            body: "Coordinate site work, installation and execution.",
+          },
+          {
+            title: "Quality Review",
+            body: "Review workmanship, safety and agreed scope.",
+          },
+          {
+            title: "Handover",
+            body: "Final walkthrough, completion review and handover.",
+          },
+        ],
+      },
+      why: {
+        label: "Partnership",
+        title: "Why Choose RESTRO",
+        intro:
+          "Restaurant projects bring together design, construction, kitchen equipment and operational requirements. A coordinated approach helps keep these elements aligned from planning through execution.",
+        points: [
+          {
+            title: "Hospitality Understanding",
+            body: "Solutions shaped around restaurants, cafés and cloud kitchens.",
+          },
+          {
+            title: "Integrated Services",
+            body: "Construction, interiors, kitchen setup and layout planning.",
+          },
+          {
+            title: "Practical Execution",
+            body: "A focus on function, durability and guest experience.",
+          },
+          {
+            title: "Coordinated Project Support",
+            body: "Communication and review through key project stages.",
+          },
+        ],
+      },
+      cta: {
+        title: ["Let's build your next", "restaurant."],
+        body: "Whether you are opening a new restaurant, upgrading an existing space or planning a commercial kitchen, RESTRO is ready to discuss your project.",
+        contactLabel: "Contact Resto Consultancy",
+        locationsLabel: "Service locations",
+        call: "Call",
+        whatsapp: "WhatsApp",
+        email: "Email us",
+      },
+    },
     solutions: {
       nav: "Buy & Sell",
       label: "Restaurant Business Solutions",
