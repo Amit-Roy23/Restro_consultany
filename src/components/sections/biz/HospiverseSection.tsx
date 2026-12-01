@@ -11,6 +11,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { siteConfig } from "@/config/site";
 import { hospiverseMarkets } from "@/content/hospiverse";
+import { WORLD_PINS, WORLD_VIEWBOX } from "@/content/worldMap";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useContent } from "@/i18n/LanguageProvider";
 import { en } from "@/i18n/messages/en";
 import { cn } from "@/lib/utils";
@@ -78,7 +80,7 @@ export function HospiverseSection() {
       aria-labelledby="hospiverse-heading"
       className="grain relative scroll-mt-4 overflow-clip bg-background py-24 md:py-32"
     >
-      <Orbits />
+      <WorldBackdrop />
 
       <Container className="relative">
         <SectionLabel>
@@ -87,16 +89,25 @@ export function HospiverseSection() {
             {h.label}
           </span>
         </SectionLabel>
-        <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <TextReveal
-            id="hospiverse-heading"
-            text={h.label}
-            className="text-5xl md:text-7xl lg:col-span-7 lg:text-8xl"
-          />
-          <Reveal inView delay={0.15} className="lg:col-span-5">
-            <p className="font-display text-2xl leading-snug text-gold italic md:text-3xl">
-              {h.tagline}
-            </p>
+        <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <TextReveal
+              id="hospiverse-heading"
+              text={h.label}
+              className="text-5xl md:text-7xl"
+            />
+            <Reveal inView delay={0.15}>
+              <p className="mt-6 font-display text-2xl leading-snug text-gold italic md:text-3xl">
+                {h.tagline}
+              </p>
+            </Reveal>
+          </div>
+          <Reveal inView delay={0.1} className="lg:col-span-7">
+            <WorldMap
+              names={h.countries}
+              selected={country === "" ? null : Number(country)}
+              onPick={pick}
+            />
           </Reveal>
         </div>
 
@@ -293,37 +304,203 @@ function formatTime(date: Date, timeZone: string) {
   }).format(date);
 }
 
-/** Slow orbit rings with a few travelling "planets" — the Hospiverse. */
-function Orbits() {
-  const rings = [
-    { size: "38rem", duration: "70s", dot: "size-2" },
-    { size: "56rem", duration: "110s", dot: "size-1.5" },
-    { size: "76rem", duration: "160s", dot: "size-2.5" },
-  ];
+/** Crop of the world map that holds India and every market (map units). */
+const CROP = { x: 54, y: 6, width: 80, height: 46 };
+
+/**
+ * Framed atlas panel: dotted map, India as the hub, gold flight arcs out to
+ * each market with travelling sparks and pulsing pins. Pins are clickable and
+ * the market picked on the board (or here) lights up.
+ */
+function WorldMap({
+  names,
+  selected,
+  onPick,
+}: {
+  names: string[];
+  selected: number | null;
+  onPick: (index: number) => void;
+}) {
+  const reduceMotion = usePrefersReducedMotion();
+  const { width, height } = WORLD_VIEWBOX;
+  const hub = WORLD_PINS.IN!;
+
+  /** A curved route from the hub, bowing upward like a flight path. */
+  const arc = ([x, y]: [number, number]) => {
+    const mx = (hub[0] + x) / 2;
+    const my =
+      (hub[1] + y) / 2 - Math.max(2.5, Math.hypot(x - hub[0], y - hub[1]) * 0.32);
+    return `M${hub[0]} ${hub[1]} Q${mx} ${my} ${x} ${y}`;
+  };
+
+  return (
+    <figure className="relative overflow-hidden rounded-3xl border border-gold/20 bg-[radial-gradient(ellipse_at_70%_55%,rgba(217,120,42,0.14),transparent_70%)] p-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)]">
+      {/* corner ticks, like an atlas plate */}
+      {[
+        "top-3 left-3 border-t border-l",
+        "top-3 right-3 border-t border-r",
+        "bottom-3 left-3 border-b border-l",
+        "bottom-3 right-3 border-b border-r",
+      ].map((c) => (
+        <span
+          key={c}
+          aria-hidden="true"
+          className={cn("absolute size-4 border-gold/50", c)}
+        />
+      ))}
+      <svg
+        viewBox={`${CROP.x} ${CROP.y} ${CROP.width} ${CROP.height}`}
+        className="block w-full"
+        role="img"
+        aria-label={`India — ${names.join(", ")}`}
+      >
+        <defs>
+          <linearGradient id="hv-route" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#d9782a" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#cfa25e" stopOpacity="0.55" />
+          </linearGradient>
+          <radialGradient id="hv-glow">
+            <stop offset="0" stopColor="#d9782a" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#d9782a" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <image
+          href="/images/world-dots.svg"
+          x="0"
+          y="0"
+          width={width}
+          height={height}
+          opacity="0.3"
+        />
+
+        {hospiverseMarkets.map((market, index) => {
+          const pin = WORLD_PINS[market.code];
+          if (!pin) return null;
+          const active = selected === index;
+          const d = arc(pin);
+          return (
+            <g key={market.code}>
+              <motion.path
+                d={d}
+                fill="none"
+                stroke="url(#hv-route)"
+                strokeWidth={active ? 0.32 : 0.16}
+                strokeLinecap="round"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{
+                  pathLength: 1,
+                  opacity: active || selected === null ? 0.9 : 0.35,
+                }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: 1.6,
+                  delay: 0.3 + index * 0.12,
+                  ease: [0.65, 0, 0.35, 1],
+                }}
+              />
+              {!reduceMotion && (
+                <circle r="0.3" fill="#f3d9a8">
+                  <animateMotion
+                    dur={`${3 + (index % 4) * 0.5}s`}
+                    begin={`${1.8 + index * 0.35}s`}
+                    repeatCount="indefinite"
+                    path={d}
+                    keyPoints="0;1"
+                    keyTimes="0;1"
+                    calcMode="spline"
+                    keySplines="0.45 0 0.55 1"
+                  />
+                </circle>
+              )}
+              <g
+                role="button"
+                tabIndex={-1}
+                onClick={() => onPick(index)}
+                className="cursor-pointer"
+              >
+                <circle
+                  cx={pin[0]}
+                  cy={pin[1]}
+                  r={active ? 3 : 1.8}
+                  fill="url(#hv-glow)"
+                />
+                <circle
+                  cx={pin[0]}
+                  cy={pin[1]}
+                  r={active ? 0.7 : 0.45}
+                  fill={active ? "#f3d9a8" : "#d9782a"}
+                  className={cn(!reduceMotion && "hv-pulse")}
+                  style={{ animationDelay: `${index * 0.3}s` }}
+                />
+                <text
+                  x={pin[0] + (LABEL_LEFT.has(market.code) ? -1.1 : 1.1)}
+                  y={pin[1] + (LABEL_BELOW.has(market.code) ? 1.9 : -0.9)}
+                  textAnchor={LABEL_LEFT.has(market.code) ? "end" : "start"}
+                  fontSize={active ? 1.7 : 1.35}
+                  fill={active ? "#f3d9a8" : "rgba(243,237,228,0.75)"}
+                  className="font-sans"
+                  style={{ letterSpacing: "0.04em" }}
+                >
+                  {names[index]}
+                </text>
+              </g>
+            </g>
+          );
+        })}
+
+        {/* India hub */}
+        <circle cx={hub[0]} cy={hub[1]} r="3.2" fill="url(#hv-glow)" />
+        <circle cx={hub[0]} cy={hub[1]} r="0.8" fill="#f3ede4" />
+        <circle
+          cx={hub[0]}
+          cy={hub[1]}
+          r="1.5"
+          fill="none"
+          stroke="#d9782a"
+          strokeWidth="0.14"
+          className={cn(!reduceMotion && "hv-ring")}
+        />
+        <text
+          x={hub[0] - 1.2}
+          y={hub[1] + 2.4}
+          textAnchor="end"
+          fontSize="1.6"
+          fontWeight="600"
+          fill="#f3ede4"
+          className="font-sans"
+        >
+          India
+        </text>
+      </svg>
+    </figure>
+  );
+}
+
+/** Label placement so close neighbours (Gulf, Bengal) don't collide. */
+const LABEL_LEFT = new Set(["QA", "SA", "MV", "NP"]);
+const LABEL_BELOW = new Set(["SA", "MV", "ID", "BD", "TH"]);
+
+/** Very faint dotted world behind the whole section, for atmosphere. */
+function WorldBackdrop() {
+  const { width, height } = WORLD_VIEWBOX;
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-[12%] -right-[28rem] md:-right-[22rem]"
+      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_70%,transparent)]"
     >
-      <div className="absolute size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,120,42,0.14),transparent)]" />
-      {rings.map((ring) => (
-        <div
-          key={ring.size}
-          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/15 motion-safe:animate-[spin_var(--d)_linear_infinite]"
-          style={{
-            width: ring.size,
-            height: ring.size,
-            ["--d" as string]: ring.duration,
-          }}
-        >
-          <span
-            className={cn(
-              "absolute top-1/2 -left-1 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_14px_3px_rgba(207,162,94,0.55)]",
-              ring.dot,
-            )}
-          />
-        </div>
-      ))}
+      <div
+        className="absolute top-[30%] left-1/2 w-[260%] -translate-x-1/2 sm:w-[180%] lg:w-[130%]"
+        style={{ aspectRatio: `${width} / ${height}` }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/world-dots.svg"
+          alt=""
+          className="absolute inset-0 size-full opacity-[0.06]"
+        />
+      </div>
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgba(243,237,228,0.03)_0_1px,transparent_1px_120px)]" />
     </div>
   );
 }
