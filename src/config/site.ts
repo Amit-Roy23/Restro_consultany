@@ -17,13 +17,33 @@ export const siteConfig: SiteConfig = {
   contact: {
     email: "restoconsultancyofficial@gmail.com",
     phone: "+91 91010 46487",
+    /** Official WhatsApp for direct chat (floating button, contact, footer). */
+    whatsapp: "+91 91010 46487",
     city: "",
     address: "",
     /** WhatsApp for the Restaurant Business Solutions (Buy & Sell) page. */
     businessWhatsapp: "+91 91010 46487",
   },
-  // Add the official profiles here; icons appear in the footer automatically.
-  // e.g. { platform: "instagram", label: "Instagram", href: "https://instagram.com/…" }
-  // Platforms: instagram, facebook, youtube, linkedin, whatsapp (href "https://wa.me/91…").
-  socials: [],
+  // Official profiles; icons appear in the footer and contact page automatically.
+  // Platforms: instagram, facebook, youtube, linkedin, whatsapp.
+  socials: [
+    {
+      platform: "instagram",
+      label: "Instagram",
+      handle: "@resto_consultancy",
+      href: "https://www.instagram.com/resto_consultancy/",
+    },
+    {
+      platform: "facebook",
+      label: "Facebook",
+      handle: "Resto Consultancy",
+      href: "https://www.facebook.com/share/1cGdiw7cG8/",
+    },
+    {
+      platform: "whatsapp",
+      label: "WhatsApp",
+      handle: "+91 91010 46487",
+      href: "https://wa.me/919101046487",
+    },
+  ],
 };

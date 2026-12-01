@@ -572,7 +572,15 @@ const biz: Messages["biz"] = {
     yourBrand: "পিছৰটো আপোনাৰ ব্ৰেণ্ড?",
     cta: "কথা পাতোঁ",
   },
-  ui: { backToTop: "ওপৰলৈ যাওক", view: "চাওক" },
+  ui: {
+    backToTop: "ওপৰলৈ যাওক",
+    view: "চাওক",
+    followUs: "আমাক ফল' কৰক",
+    whatsappTitle: "WhatsApp ত আমাৰ সৈতে কথা পাতক",
+    whatsappNote: "WhatsApp খুলিবলৈ টিপক আৰু আপোনাৰ আইডিয়া কওক — আমাৰ দলে যোগাযোগ কৰিব।",
+    chatNow: "এতিয়াই কথা পাতক",
+    online: "অনলাইন",
+  },
   heroChips: [
     "কিচেন ডিজাইন",
     "মেনু ইঞ্জিনিয়াৰিং",

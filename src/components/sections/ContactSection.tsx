@@ -4,11 +4,13 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 import { AskForm } from "@/components/ui/AskForm";
 import { Container } from "@/components/ui/Container";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { WhatsAppCard } from "@/components/ui/WhatsAppCard";
 import { siteConfig } from "@/config/site";
 import { useContent } from "@/i18n/LanguageProvider";
 
 export function ContactSection() {
-  const { ask: askContent, contactPage } = useContent();
+  const { ask: askContent, contactPage, biz } = useContent();
   const { email, phone, address, city } = siteConfig.contact;
   const hasDetails = Boolean(email || phone || address || city);
 
@@ -92,6 +94,15 @@ export function ContactSection() {
               <p className="mt-6 text-foreground/80">{contactPage.detailsPending}</p>
             )}
           </div>
+
+          <WhatsAppCard className="mt-5" />
+
+          {siteConfig.socials.length > 0 && (
+            <div className="mt-5 rounded-lg bg-background p-6 text-foreground">
+              <h2 className="eyebrow font-sans text-muted">{biz.ui.followUs}</h2>
+              <SocialLinks variant="cards" className="mt-5" />
+            </div>
+          )}
         </aside>
       </Container>
     </section>

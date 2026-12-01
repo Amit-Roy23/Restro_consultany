@@ -9,6 +9,8 @@ export type SocialPlatform =
 export type SocialLink = {
   platform: SocialPlatform;
   label: string;
+  /** Shown under the name on larger cards, e.g. "@resto_consultancy". */
+  handle?: string;
   href: string;
 };
 
@@ -27,6 +29,7 @@ export type SiteConfig = {
     city: string;
     address: string;
     businessWhatsapp: string;
+    whatsapp: string;
   };
   socials: SocialLink[];
 };
