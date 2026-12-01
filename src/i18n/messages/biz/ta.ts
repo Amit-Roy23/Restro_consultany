@@ -626,6 +626,7 @@ const biz: Messages["biz"] = {
     yourBrand: "அடுத்தது உங்கள் பிராண்டா?",
     cta: "பேசலாம்",
   },
+  ui: { backToTop: "மேலே செல்", view: "பார்" },
   heroChips: [
     "கிச்சன் வடிவமைப்பு",
     "மெனு திட்டமிடல்",

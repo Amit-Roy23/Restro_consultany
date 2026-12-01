@@ -956,6 +956,7 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    ui: { backToTop: "Back to top", view: "View" },
     heroChips: [
       "Kitchen design",
       "Menu engineering",

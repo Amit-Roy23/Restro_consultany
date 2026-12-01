@@ -12,6 +12,7 @@ import { InteriorsTeaser } from "@/components/sections/interiors/InteriorsExteri
 import { AboutSection } from "@/components/sections/home/AboutSection";
 import { AskSection } from "@/components/sections/home/AskSection";
 import { Clients } from "@/components/sections/home/Clients";
+import { BrandBand } from "@/components/sections/home/BrandBand";
 import { Hero } from "@/components/sections/home/Hero";
 import { Projects } from "@/components/sections/home/Projects";
 import { Services } from "@/components/sections/home/Services";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <ChefShowcase />
       <TeamDahi />
       <VideoStories />
+      <BrandBand variant="made-easy" />
       <VisionSection />
       <Services />
       <MoreWays />
@@ -34,6 +36,7 @@ export default function HomePage() {
       <Projects />
       <Clients />
       <BrandPartners />
+      <BrandBand variant="borders" />
       <HospiverseSection />
       <WhySection />
       <Wall />

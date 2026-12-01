@@ -557,6 +557,7 @@ const biz: Messages["biz"] = {
     yourBrand: "હવે તમારી બ્રાન્ડ?",
     cta: "વાત કરીએ",
   },
+  ui: { backToTop: "ઉપર જાઓ", view: "જુઓ" },
   heroChips: [
     "કિચન ડિઝાઇન",
     "મેનુ એન્જિનિયરિંગ",

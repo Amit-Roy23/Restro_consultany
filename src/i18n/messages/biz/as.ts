@@ -572,6 +572,7 @@ const biz: Messages["biz"] = {
     yourBrand: "পিছৰটো আপোনাৰ ব্ৰেণ্ড?",
     cta: "কথা পাতোঁ",
   },
+  ui: { backToTop: "ওপৰলৈ যাওক", view: "চাওক" },
   heroChips: [
     "কিচেন ডিজাইন",
     "মেনু ইঞ্জিনিয়াৰিং",

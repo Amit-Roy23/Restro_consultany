@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
+import { BackToTop } from "@/components/layout/BackToTop";
+import { CursorFollower } from "@/components/layout/CursorFollower";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { IntroProvider } from "@/components/layout/IntroProvider";
@@ -68,6 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {children}
               </main>
               <Footer />
+              <BackToTop />
+              <CursorFollower />
             </IntroProvider>
           </MotionProvider>
         </LanguageProvider>
