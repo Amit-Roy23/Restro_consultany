@@ -223,6 +223,39 @@
     }
   }
 
+  /* Hospiverse map: pulsing market pins and the India hub ring. */
+  .hv-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hv-pulse 2.4s ease-in-out infinite;
+  }
+  .hv-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hv-ring 2.8s ease-out infinite;
+  }
+  @keyframes hv-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 0.7;
+    }
+  }
+  @keyframes hv-ring {
+    from {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
   /* Lead dialog: rise in with the backdrop fading up. */
   dialog.lead-dialog[open] {
     animation: lead-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);

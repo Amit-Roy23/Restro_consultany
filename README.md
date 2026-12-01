@@ -97,7 +97,9 @@ The hero showreel loop is `public/videos/hero.mp4` (`heroContent.showcase.video`
 - **Resto Hospiverse** (`components/sections/biz/HospiverseSection.tsx`, home page,
   menu link `/#hospiverse`): international markets one per line with live local
   time (`src/content/hospiverse.ts` for codes and time zones; names in the
-  messages), and an enquiry form (mailto, labels in English).
+  messages), an animated world map (India hub, flight arcs to each market;
+  dots in `public/images/world-dots.svg`, pin positions in `src/content/worldMap.ts`)
+  and an enquiry form (mailto, labels in English).
 - **Founder & team videos** (`components/sections/biz/VideoStories.tsx`): set the
   files in `src/content/videos.ts`; until then the cards show "Video coming soon".
 
