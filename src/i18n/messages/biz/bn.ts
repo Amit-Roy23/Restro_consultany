@@ -582,6 +582,16 @@ const biz: Messages["biz"] = {
     yourBrand: "পরেরটা কি আপনার ব্র্যান্ড?",
     cta: "কথা বলুন",
   },
+  ui: {
+    backToTop: "উপরে যান",
+    view: "দেখুন",
+    followUs: "আমাদের ফলো করুন",
+    whatsappTitle: "WhatsApp-এ আমাদের সঙ্গে কথা বলুন",
+    whatsappNote:
+      "WhatsApp খুলতে ট্যাপ করুন আর আপনার আইডিয়া জানান — আমাদের দল যোগাযোগ করবে।",
+    chatNow: "এখনই কথা বলুন",
+    online: "অনলাইন",
+  },
   heroChips: [
     "কিচেন ডিজাইন",
     "মেনু ইঞ্জিনিয়ারিং",

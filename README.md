@@ -127,11 +127,23 @@ phones and locations in `src/content/interiors.ts`; photos in
 pages): `public/videos/chef-showcase.mp4` (wide) and `chef-live-counter.mp4`
 (vertical) play muted while on screen, with play/pause and sound buttons.
 
-## Social links
+## Site-wide touches
 
-Add the official profiles to `siteConfig.socials` in `src/config/site.ts`
-(Instagram, Facebook, YouTube, LinkedIn, WhatsApp); the footer icons appear
-automatically.
+- `components/layout/CursorFollower.tsx`: trailing ring cursor on desktop (grows over
+  links, "View" over clickable photos/videos; off for touch and reduced motion).
+- `components/layout/BackToTop.tsx`: back-to-top button with a scroll-progress ring.
+- `components/ui/KineticBand.tsx` + `sections/home/BrandBand.tsx`: two scroll-reactive
+  text bands on the home page using the brand's translated lines.
+
+## Social links and WhatsApp
+
+Official profiles live in `siteConfig.socials` (`src/config/site.ts`): Instagram,
+Facebook and WhatsApp (+91 91010 46487, `siteConfig.contact.whatsapp`). They show as
+round icons in the footer ("Follow us") and as cards on the contact page
+(`components/ui/SocialLinks.tsx`), with a green WhatsApp chat card
+(`components/ui/WhatsAppCard.tsx`) and a floating chat button on every page
+(`components/layout/FloatingWhatsApp.tsx`). WhatsApp links open a chat with a
+pre-filled greeting (`src/lib/whatsapp.ts`).
 
 ## Lead forms
 

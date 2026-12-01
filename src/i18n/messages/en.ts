@@ -956,6 +956,16 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    ui: {
+      backToTop: "Back to top",
+      view: "View",
+      followUs: "Follow us",
+      whatsappTitle: "Chat with us on WhatsApp",
+      whatsappNote:
+        "Tap to open WhatsApp and tell us about your idea — our team will get back to you.",
+      chatNow: "Chat now",
+      online: "Online",
+    },
     heroChips: [
       "Kitchen design",
       "Menu engineering",

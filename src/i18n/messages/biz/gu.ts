@@ -557,6 +557,16 @@ const biz: Messages["biz"] = {
     yourBrand: "હવે તમારી બ્રાન્ડ?",
     cta: "વાત કરીએ",
   },
+  ui: {
+    backToTop: "ઉપર જાઓ",
+    view: "જુઓ",
+    followUs: "અમને ફૉલો કરો",
+    whatsappTitle: "WhatsApp પર અમારી સાથે વાત કરો",
+    whatsappNote:
+      "WhatsApp ખોલવા ટેપ કરો અને તમારો આઇડિયા જણાવો — અમારી ટીમ તમારો સંપર્ક કરશે.",
+    chatNow: "હમણાં વાત કરો",
+    online: "ઓનલાઇન",
+  },
   heroChips: [
     "કિચન ડિઝાઇન",
     "મેનુ એન્જિનિયરિંગ",

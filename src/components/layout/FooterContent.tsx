@@ -7,6 +7,8 @@ import Link from "next/link";
 import { AskForm } from "@/components/ui/AskForm";
 import { Container } from "@/components/ui/Container";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { whatsappHref } from "@/lib/whatsapp";
 import { siteConfig } from "@/config/site";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { useContent } from "@/i18n/LanguageProvider";
@@ -21,7 +23,7 @@ import { LanguageSelect } from "@/components/ui/LanguageSelect";
  * to reveal it.
  */
 export function FooterContent({ year }: { year: ReactNode }) {
-  const { ask: askContent, legalNav, mainNav, navCta, navStrings } = useContent();
+  const { ask: askContent, legalNav, mainNav, navCta, navStrings, biz } = useContent();
   const { contact, socials } = siteConfig;
   const hasContact = Boolean(contact.email || contact.phone || contact.city);
 
@@ -89,6 +91,17 @@ export function FooterContent({ year }: { year: ReactNode }) {
                     {contact.phone}
                   </a>
                 )}
+                {contact.whatsapp && (
+                  <a
+                    href={whatsappHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-medium text-[#25D366] hover:text-foreground"
+                  >
+                    <SocialIcon platform="whatsapp" className="size-4" />
+                    WhatsApp · {contact.whatsapp}
+                  </a>
+                )}
                 {contact.city && (
                   <span className="text-foreground/75">{contact.city}</span>
                 )}
@@ -97,6 +110,12 @@ export function FooterContent({ year }: { year: ReactNode }) {
               <Link href={navCta.href} className="text-sm font-medium hover:text-accent">
                 {navCta.label} →
               </Link>
+            )}
+            {socials.length > 0 && (
+              <div className="mt-7">
+                <p className="mb-3 eyebrow font-sans text-muted">{biz.ui.followUs}</p>
+                <SocialLinks />
+              </div>
             )}
           </div>
 
@@ -114,23 +133,6 @@ export function FooterContent({ year }: { year: ReactNode }) {
           <p>
             © {year} {siteConfig.name}. {navStrings.rightsReserved}
           </p>
-          {socials.length > 0 && (
-            <ul className="flex gap-2">
-              {socials.map((social) => (
-                <li key={social.platform}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <SocialIcon platform={social.platform} className="size-4" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
           <LanguageSelect />
           <ul className="flex gap-6">
             {legalNav.map((item) => (
