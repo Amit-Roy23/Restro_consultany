@@ -22,7 +22,7 @@ export function Logo({ className, markOnly = false }: LogoProps) {
       )}
     >
       <Image
-        src="/brand/resto-mark-light-gold.png"
+        src="/brand/resto-mark-light.png"
         alt=""
         width={531}
         height={598}
