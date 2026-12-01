@@ -35,13 +35,13 @@ export function buildTeamContent(m: Messages) {
       credentials: [],
     },
     {
-      name: "", // TODO: the director's name was not supplied
+      name: "Mr. Mohd Waish Khan",
       role: m.biz.team.roles.director,
       image: {
         src: "/images/team/director.jpg",
         width: 300,
         height: 335,
-        alt: "Resto's director in a dark suit and red tie",
+        alt: "Mr. Mohd Waish Khan, Director of Resto Consultancy, in a dark suit and red tie",
       },
       credentials: [
         "M Sc (Food Technology)",
