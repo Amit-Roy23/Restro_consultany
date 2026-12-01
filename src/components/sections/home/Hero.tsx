@@ -413,6 +413,9 @@ function Backdrop({
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Luxury hospitality film, dimmed and warmed so the type stays crisp */}
+      <BackgroundFilm play={play} />
+
       {/* Warm light */}
       <div className="absolute -top-[30%] left-1/2 h-[90%] w-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,120,42,0.20),transparent)] motion-safe:animate-breathe" />
       <div className="absolute -bottom-[30%] -left-[15%] h-[70%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgba(150,70,35,0.28),transparent)] [--gx:6%] [--gy:-5%] motion-safe:animate-glow" />
@@ -733,5 +736,43 @@ function CountUp({ value, play }: { value: string; play: boolean }) {
       <span className="tabular-nums">{current}</span>
       <span className="text-accent">{suffix}</span>
     </>
+  );
+}
+
+/** Muted looping hotel film behind the hero, under a warm dark grade. */
+function BackgroundFilm({ play }: { play: boolean }) {
+  const reduceMotion = usePrefersReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (play && !reduceMotion) el.play().catch(() => {});
+    else el.pause();
+  }, [play, reduceMotion]);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <motion.video
+        ref={ref}
+        src="/videos/home-bg.mp4"
+        poster="/videos/home-bg-poster.jpg"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={play ? { opacity: 1, scale: 1 } : undefined}
+        transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-0 size-full object-cover"
+      />
+      {/* Warm dark grade + vignette */}
+      <div className="absolute inset-0 bg-[#14100d]/55 mix-blend-multiply" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,16,13,0.7)_0%,rgba(20,16,13,0.25)_40%,rgba(20,16,13,0.5)_70%,var(--background)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,8,6,0.7))]" />
+      <div className="absolute inset-0 bg-[rgba(217,120,42,0.08)] mix-blend-color" />
+      {/* Soft shade behind the centred text */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_42%_45%_at_50%_52%,rgba(20,16,13,0.5),transparent)]" />
+    </div>
   );
 }
