@@ -193,6 +193,11 @@
     }
   }
 
+  /* Wider Indian-script headlines would touch the top hero chips. */
+  html[data-script]:not([data-script="latin"]) .hero-chip-top {
+    display: none;
+  }
+
   /* Home hero headline: Indian scripts are taller, so a little smaller. */
   html[data-script]:not([data-script="latin"]) #hero-heading {
     font-size: clamp(2.3rem, 1.2rem + 3.8vw, 5rem) !important;

@@ -111,12 +111,12 @@ three subscription plans ("Price on request"; "Ask for price" opens WhatsApp),
 and an enquiry form that sends by email or WhatsApp. The section's own WhatsApp
 number is `siteConfig.contact.businessWhatsapp`.
 
-## RESTRO Interiors & Exterior
+## Resto Interiors & Exterior
 
 `/interiors` (menu: "Interiors & Exterior") and a teaser on the home page, from the
 client's profile PDF: who we are, vision/mission/values, four services (commercial
 kitchen, construction, interiors, layout planning), the six-step process, why
-RESTRO, and contact (two phone numbers with WhatsApp, email, service locations).
+Resto, and contact (two phone numbers with WhatsApp, email, service locations).
 Components in `components/sections/interiors/InteriorsExterior.tsx`; images,
 phones and locations in `src/content/interiors.ts`; photos in
 `public/images/interiors-exterior/`.
