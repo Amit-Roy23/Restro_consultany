@@ -35,7 +35,7 @@ const VALUE_ICONS = [Gem, ShieldCheck, Lightbulb, HeartHandshake];
 const tel = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
 const wa = (phone: string) =>
   `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hello RESTRO, I'd like to discuss a restaurant interiors / construction project.",
+    "Hello Resto, I'd like to discuss a restaurant interiors / construction project.",
   )}`;
 
 /* ------------------------------------------------------------------ */
@@ -404,7 +404,7 @@ export function InteriorsProcess() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Why choose RESTRO                                                   */
+/* Why choose Resto                                                   */
 /* ------------------------------------------------------------------ */
 
 export function InteriorsWhy() {
@@ -448,7 +448,7 @@ export function InteriorsWhy() {
         <ImageReveal className="relative aspect-[586/354] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(20,16,13,0.5)] lg:col-span-6">
           <Image
             src={media.images.brand.src}
-            alt="The RESTRO key-and-cloche mark beside a professional kitchen"
+            alt="The Resto key-and-cloche mark beside a professional kitchen"
             fill
             sizes="(min-width: 1024px) 48vw, 100vw"
             className="object-cover"
@@ -511,7 +511,7 @@ export function InteriorsCta() {
           </ul>
           <div className="mt-6 flex flex-col gap-2 text-foreground/80">
             <a
-              href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("RESTRO Interiors & Exterior enquiry")}`}
+              href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Resto Interiors & Exterior enquiry")}`}
               className="inline-flex items-center gap-2 break-all hover:text-accent"
             >
               <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />

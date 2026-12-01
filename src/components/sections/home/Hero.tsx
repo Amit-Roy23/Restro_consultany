@@ -10,7 +10,17 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Languages, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChefHat,
+  Handshake,
+  Languages,
+  LayoutGrid,
+  MessageCircle,
+  Sofa,
+  UtensilsCrossed,
+} from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -89,7 +99,12 @@ export function Hero() {
           "bg-background",
         )}
       >
-        <Backdrop progress={progress} animate={animate} />
+        <Backdrop
+          progress={progress}
+          animate={animate}
+          play={done}
+          chips={biz.heroChips}
+        />
 
         <motion.div
           style={
@@ -221,7 +236,7 @@ export function Hero() {
                   <div key={stat.label} className="flex flex-col-reverse gap-1 px-2 py-4">
                     <dt className="eyebrow text-muted">{stat.label}</dt>
                     <dd className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
-                      {stat.value}
+                      <CountUp value={stat.value} play={done} />
                     </dd>
                   </div>
                 ))}
@@ -369,9 +384,13 @@ function Showcase({
 function Backdrop({
   progress,
   animate,
+  play,
+  chips,
 }: {
   progress: MotionValue<number>;
   animate: boolean;
+  play: boolean;
+  chips: string[];
 }) {
   const gridY = useTransform(progress, [0, 0.6], [0, -120]);
   const gridScale = useTransform(progress, [0, 0.6], [1, 1.12]);
@@ -430,9 +449,13 @@ function Backdrop({
         />
       </motion.svg>
 
+      <Cloche play={play} fade={animate ? fade : undefined} />
+
       {animate && (
         <motion.div style={{ background: spotlight }} className="absolute inset-0" />
       )}
+
+      {animate && <ServiceChips labels={chips} mx={mx} my={my} fade={fade} />}
 
       {/* Quiet edge labels */}
       <motion.div
@@ -506,5 +529,209 @@ function PlacesTicker({ label }: { label: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Signature cloche, service chips, count-up                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A large gold line-art cloche (the serving dome from the logo) that draws
+ * itself behind the headline; it breathes gently and steam rises from it.
+ */
+function Cloche({ play, fade }: { play: boolean; fade?: MotionValue<number> }) {
+  const reduceMotion = usePrefersReducedMotion();
+  const draw = (delay: number, duration = 2.4) => ({
+    initial: reduceMotion ? false : { pathLength: 0, opacity: 0 },
+    animate: play ? { pathLength: 1, opacity: 1 } : undefined,
+    transition: { duration, delay, ease: [0.65, 0, 0.35, 1] as const },
+  });
+
+  return (
+    <motion.div
+      style={fade ? { opacity: fade } : undefined}
+      className="absolute top-[-6.5rem] left-1/2 hidden w-[min(120vw,1240px)] -translate-x-1/2 md:block"
+    >
+      <motion.svg
+        viewBox="0 0 200 112"
+        className="w-full overflow-visible"
+        animate={play && !reduceMotion ? { y: [0, -3, 0] } : undefined}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+      >
+        <defs>
+          <linearGradient id="hero-cloche" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#e9c38a" stopOpacity="0.38" />
+            <stop offset="0.55" stopColor="#d9782a" stopOpacity="0.12" />
+            <stop offset="1" stopColor="#d9782a" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {!reduceMotion &&
+          [92, 100, 108].map((x, index) => (
+            <motion.path
+              key={x}
+              d={`M${x} 18 C${x - 5} 10 ${x + 5} 4 ${x} -6`}
+              fill="none"
+              stroke="#e9c38a"
+              strokeWidth="0.35"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={
+                play
+                  ? { pathLength: [0, 1, 1], opacity: [0, 0.45, 0], y: [4, 0, -6] }
+                  : undefined
+              }
+              transition={{
+                duration: 3.6,
+                delay: 2.6 + index * 0.7,
+                repeat: Infinity,
+                repeatDelay: 1.2,
+                ease: "easeInOut",
+              }}
+            />
+          ))}
+        <motion.path
+          d="M100 32 V25 M94 25 H106 M96 25 a4 4 0 0 1 8 0"
+          fill="none"
+          stroke="#e9c38a"
+          strokeOpacity="0.55"
+          strokeWidth="0.45"
+          strokeLinecap="round"
+          {...draw(1.1, 1.2)}
+        />
+        <motion.path
+          d="M18 106 C18 60 54 32 100 32 C146 32 182 60 182 106"
+          fill="none"
+          stroke="url(#hero-cloche)"
+          strokeWidth="0.45"
+          {...draw(0.2)}
+        />
+        <motion.path
+          d="M30 106 C30 68 60 44 100 44 C140 44 170 68 170 106"
+          fill="none"
+          stroke="url(#hero-cloche)"
+          strokeWidth="0.25"
+          strokeDasharray="0.6 1.6"
+          {...draw(0.6)}
+        />
+      </motion.svg>
+    </motion.div>
+  );
+}
+
+const CHIP_ICONS = [ChefHat, UtensilsCrossed, BadgeCheck, Handshake, Sofa, LayoutGrid];
+/** Positions around the headline (wide screens) and how much each follows the cursor. */
+const CHIP_SPOTS = [
+  { className: "left-[4%] top-[30%]", depth: 26 },
+  { className: "left-[7%] top-[52%]", depth: 14 },
+  { className: "left-[3%] top-[72%]", depth: 34 },
+  { className: "right-[4%] top-[28%]", depth: 30 },
+  { className: "right-[7%] top-[50%]", depth: 16 },
+  { className: "right-[3%] top-[70%]", depth: 24 },
+];
+
+/** Glass chips naming the services, floating in depth with the cursor. */
+function ServiceChips({
+  labels,
+  mx,
+  my,
+  fade,
+}: {
+  labels: string[];
+  mx: MotionValue<number>;
+  my: MotionValue<number>;
+  fade: MotionValue<number>;
+}) {
+  return (
+    <motion.div style={{ opacity: fade }} className="absolute inset-0 hidden xl:block">
+      {labels.map((label, index) => (
+        <Chip
+          key={label}
+          label={label}
+          index={index}
+          mx={mx}
+          my={my}
+          {...CHIP_SPOTS[index % CHIP_SPOTS.length]!}
+        />
+      ))}
+    </motion.div>
+  );
+}
+
+function Chip({
+  label,
+  index,
+  mx,
+  my,
+  className,
+  depth,
+}: {
+  label: string;
+  index: number;
+  mx: MotionValue<number>;
+  my: MotionValue<number>;
+  className: string;
+  depth: number;
+}) {
+  const Icon = CHIP_ICONS[index % CHIP_ICONS.length]!;
+  const spring = { stiffness: 60, damping: 18, mass: 0.6 };
+  const x = useSpring(useTransform(mx, [0, 100], [depth, -depth]), spring);
+  const y = useSpring(useTransform(my, [0, 100], [depth * 0.7, -depth * 0.7]), spring);
+
+  return (
+    <motion.div
+      style={{ x, y }}
+      className={cn(
+        "absolute",
+        className,
+        (index === 0 || index === 3) && "hero-chip-top",
+      )}
+    >
+      <motion.span
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+        transition={{
+          opacity: { duration: 0.9, delay: 1.2 + index * 0.12 },
+          scale: { duration: 0.9, delay: 1.2 + index * 0.12 },
+          y: { duration: 5 + index * 0.6, repeat: Infinity, ease: "easeInOut", delay: 2 },
+        }}
+        className="inline-flex items-center gap-2.5 rounded-full border border-foreground/12 bg-foreground/[0.04] py-2 pr-4 pl-2 text-sm text-foreground/80 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md"
+      >
+        <span className="grid size-7 place-items-center rounded-full bg-accent/15 text-accent">
+          <Icon className="size-3.5" aria-hidden="true" />
+        </span>
+        {label}
+      </motion.span>
+    </motion.div>
+  );
+}
+
+/** Counts the number part of a stat (e.g. "635+") up from zero once. */
+function CountUp({ value, play }: { value: string; play: boolean }) {
+  const match = /^(\d+)(.*)$/.exec(value);
+  const target = match ? Number(match[1]) : 0;
+  const suffix = match ? match[2] : "";
+  const reduceMotion = usePrefersReducedMotion();
+  const [current, setCurrent] = useState(target);
+
+  useEffect(() => {
+    if (!target || !play || reduceMotion) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 1800);
+      setCurrent(Math.round(target * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [play, target, reduceMotion]);
+
+  if (!match) return <>{value}</>;
+  return (
+    <>
+      <span className="tabular-nums">{current}</span>
+      <span className="text-accent">{suffix}</span>
+    </>
   );
 }

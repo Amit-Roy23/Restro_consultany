@@ -1,5 +1,5 @@
 /**
- * RESTRO Interiors & Exterior — from the client's profile PDF (Dec 2026).
+ * Resto Interiors & Exterior — from the client's profile PDF (Dec 2026).
  * Text lives in the messages (`biz.interiors`); here are the images, phone
  * numbers and service locations.
  */

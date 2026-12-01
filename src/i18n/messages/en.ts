@@ -594,7 +594,7 @@ export const en = {
     },
     interiors: {
       nav: "Interiors & Exterior",
-      brand: "RESTRO",
+      brand: "RESTO",
       name: "Interiors & Exterior",
       tagline: "Premium design for your restaurant",
       disciplines: [
@@ -609,7 +609,7 @@ export const en = {
         label: "Who we are",
         title: "Design, construction and setup — together.",
         body: [
-          "RESTRO INTERIORS & EXTERIOR brings restaurant design, construction and setup services together for cafés, restaurants, cloud kitchens and hospitality spaces. We focus on the connection between guest experience, practical operations and a distinctive brand environment.",
+          "RESTO INTERIORS & EXTERIOR brings restaurant design, construction and setup services together for cafés, restaurants, cloud kitchens and hospitality spaces. We focus on the connection between guest experience, practical operations and a distinctive brand environment.",
           "From the first concept discussion to kitchen planning, interior fit-out and project coordination, our aim is to help clients shape spaces that look professional and work efficiently.",
         ],
         highlights: [
@@ -773,7 +773,7 @@ export const en = {
       },
       why: {
         label: "Partnership",
-        title: "Why Choose RESTRO",
+        title: "Why Choose Resto",
         intro:
           "Restaurant projects bring together design, construction, kitchen equipment and operational requirements. A coordinated approach helps keep these elements aligned from planning through execution.",
         points: [
@@ -797,7 +797,7 @@ export const en = {
       },
       cta: {
         title: ["Let's build your next", "restaurant."],
-        body: "Whether you are opening a new restaurant, upgrading an existing space or planning a commercial kitchen, RESTRO is ready to discuss your project.",
+        body: "Whether you are opening a new restaurant, upgrading an existing space or planning a commercial kitchen, Resto is ready to discuss your project.",
         contactLabel: "Contact Resto Consultancy",
         locationsLabel: "Service locations",
         call: "Call",
@@ -956,6 +956,14 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    heroChips: [
+      "Kitchen design",
+      "Menu engineering",
+      "Licensing",
+      "Staffing",
+      "Interiors",
+      "Franchise",
+    ],
     chef: {
       label: "In the kitchen",
       title: "Live from our kitchen",
