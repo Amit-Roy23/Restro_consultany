@@ -121,6 +121,12 @@ Components in `components/sections/interiors/InteriorsExterior.tsx`; images,
 phones and locations in `src/content/interiors.ts`; photos in
 `public/images/interiors-exterior/`.
 
+## Chef video section
+
+"Live from our kitchen" (`components/sections/biz/ChefShowcase.tsx`, home and about
+pages): `public/videos/chef-showcase.mp4` (wide) and `chef-live-counter.mp4`
+(vertical) play muted while on screen, with play/pause and sound buttons.
+
 ## Social links
 
 Add the official profiles to `siteConfig.socials` in `src/config/site.ts`

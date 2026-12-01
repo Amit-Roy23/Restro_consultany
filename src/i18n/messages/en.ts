@@ -956,6 +956,18 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    chef: {
+      label: "In the kitchen",
+      title: "Live from our kitchen",
+      intro:
+        "Our Corporate Chef, Chef Sukhmanpreet Kaur, at work — from a plated sushi and sashimi showcase to a busy live counter at an event.",
+      showcase: "Sushi & sashimi showcase",
+      counter: "Event live counter",
+      soundOn: "Sound on",
+      soundOff: "Sound off",
+      play: "Play",
+      pause: "Pause",
+    },
     dahi: {
       label: "Resto Team",
       title: "Team Dimaag Ka Dahi",
