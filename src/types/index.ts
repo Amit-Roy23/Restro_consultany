@@ -78,7 +78,6 @@ export type HeroContent = {
   description: string;
   stats: Stat[];
   scrollLabel: string;
-  images: ImageAsset[];
   showcase: {
     caption: string;
     video?: string;
