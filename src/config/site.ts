@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   foundedYear: 2011,
   contact: {
     email: "restoconsultancyofficial@gmail.com",
-    phone: "",
+    phone: "+91 91010 46487",
     city: "",
     address: "",
     /** WhatsApp for the Restaurant Business Solutions (Buy & Sell) page. */

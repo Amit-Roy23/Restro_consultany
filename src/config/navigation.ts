@@ -10,6 +10,7 @@ export function buildNavigation(m: Messages) {
     { label: m.biz.nav.opportunities, href: "/opportunities" },
     { label: m.biz.solutions.nav, href: "/business-solutions" },
     { label: m.biz.hospiverse.label, href: "/#hospiverse" },
+    { label: m.biz.interiors.nav, href: "/interiors" },
     { label: m.nav.projects, href: "/projects" },
     { label: m.nav.contact, href: "/contact" },
   ];
