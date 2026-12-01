@@ -557,12 +557,26 @@ const biz: Messages["biz"] = {
     yourBrand: "હવે તમારી બ્રાન્ડ?",
     cta: "વાત કરીએ",
   },
+  dahi: {
+    label: "Resto ટીમ",
+    title: "Team Dimaag Ka Dahi",
+    intro:
+      "દરેક ઓપનિંગ પાછળની ટીમ — શેફ, સર્વિસ ટીમ અને તે લોકો જે તેને શક્ય બનાવે છે, કોલકાતાથી ખાડી સુધી.",
+    close: "બંધ કરો",
+    prev: "પાછલો ફોટો",
+    next: "આગલો ફોટો",
+    open: "ફોટો ખોલો",
+  },
   team: {
     label: "અમારી ટીમ",
     title: "Resto પાછળના ચહેરા",
     intro:
       "સાચા શેફ અને અનુભવી ઓપરેટર — જે પહેલી યોજનાથી લઈને ભીડભરી ઓપનિંગ નાઇટ સુધી તમારા કિચનમાં તમારી સાથે ઊભા રહેશે.",
-    roles: { corporateChef: "Resto કોર્પોરેટ શેફ", director: "ડિરેક્ટર" },
+    roles: {
+      cofounder: "Resto સહ-સ્થાપક",
+      corporateChef: "Resto કોર્પોરેટ શેફ",
+      director: "ડિરેક્ટર",
+    },
   },
 };
 

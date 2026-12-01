@@ -956,12 +956,26 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    dahi: {
+      label: "Resto Team",
+      title: "Team Dimaag Ka Dahi",
+      intro:
+        "The crew behind every opening — chefs, service teams and the people who make it happen, from Kolkata to the Gulf.",
+      close: "Close",
+      prev: "Previous photo",
+      next: "Next photo",
+      open: "Open photo",
+    },
     team: {
       label: "Our team",
       title: "The faces behind Resto",
       intro:
         "Real chefs and seasoned operators — the people who'll stand in your kitchen with you, from the first plan to a packed opening night.",
-      roles: { corporateChef: "Resto Corporate Chef", director: "Director" },
+      roles: {
+        cofounder: "Resto Co-founder",
+        corporateChef: "Resto Corporate Chef",
+        director: "Director",
+      },
     },
   },
 };

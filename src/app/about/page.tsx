@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { BrandPartners } from "@/components/sections/biz/BrandPartners";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { TeamDahi } from "@/components/sections/biz/TeamDahi";
 import { TeamSection } from "@/components/sections/biz/TeamSection";
 import { VideoStories } from "@/components/sections/biz/VideoStories";
 import { VisionSection } from "@/components/sections/biz/VisionSection";
@@ -22,6 +23,7 @@ export default function AboutPage() {
       <PageHeader page="about" />
       <AboutSection />
       <TeamSection />
+      <TeamDahi />
       <VideoStories />
       <VisionSection />
       <Clients />

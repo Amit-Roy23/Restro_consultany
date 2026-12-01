@@ -13,6 +13,17 @@ export type TeamMember = {
 export function buildTeamContent(m: Messages) {
   const members: TeamMember[] = [
     {
+      name: "Barsa Samanta",
+      role: m.biz.team.roles.cofounder,
+      image: {
+        src: "/images/team/barsa-samanta.jpg",
+        width: 567,
+        height: 757,
+        alt: "Barsa Samanta, co-founder of Resto Consultancy, in a navy blazer",
+      },
+      credentials: [],
+    },
+    {
       name: "Chef Sukhmanpreet Kaur",
       role: m.biz.team.roles.corporateChef,
       image: {

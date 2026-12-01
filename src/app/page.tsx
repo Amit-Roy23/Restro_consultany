@@ -2,6 +2,7 @@ import { BrandPartners } from "@/components/sections/biz/BrandPartners";
 import { HospiverseSection } from "@/components/sections/biz/HospiverseSection";
 import { MoreWays } from "@/components/sections/biz/MoreWays";
 import { MottoBand } from "@/components/sections/biz/MottoBand";
+import { TeamDahi } from "@/components/sections/biz/TeamDahi";
 import { TeamSection } from "@/components/sections/biz/TeamSection";
 import { VideoStories } from "@/components/sections/biz/VideoStories";
 import { VisionSection } from "@/components/sections/biz/VisionSection";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <AskSection />
       <AboutSection />
       <TeamSection />
+      <TeamDahi />
       <VideoStories />
       <VisionSection />
       <Services />
