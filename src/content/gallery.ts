@@ -9,7 +9,7 @@ export const gallery: GalleryImage[] = [
     src: "/images/team/founder.jpg",
     width: 400,
     height: 400,
-    alt: "Portrait of the Resto Consultancy founder",
+    alt: "S Das, founder of Resto Consultancy",
     category: "team",
   },
   {

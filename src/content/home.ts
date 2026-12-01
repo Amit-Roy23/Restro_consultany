@@ -71,7 +71,7 @@ export function buildHomeContent(m: Messages) {
     title: m.about.title,
     paragraphs: m.about.paragraphs,
     founder: {
-      name: "", // TODO: founder's name is not in the profile
+      name: "S Das",
       role: m.about.founderRole,
       image: img("/images/team/founder.jpg"),
     },
