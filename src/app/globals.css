@@ -228,6 +228,13 @@
     }
   }
 
+  /* Hero copy over the background film: a soft shadow instead of tinting the video. */
+  .hero-legible :is(h1, p, dd, dt) {
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 4px 24px rgba(0, 0, 0, 0.55);
+  }
+
   /* Hospiverse map: pulsing market pins and the India hub ring. */
   .hv-pulse {
     transform-box: fill-box;
