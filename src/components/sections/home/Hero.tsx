@@ -115,7 +115,7 @@ export function Hero() {
         className={cn(
           "grain flex flex-col overflow-hidden",
           animate ? "sticky top-0 h-svh" : "relative min-h-[100svh]",
-          "bg-[radial-gradient(ellipse_70%_55%_at_85%_10%,rgba(201,164,92,0.20),transparent_65%),radial-gradient(ellipse_60%_60%_at_0%_100%,rgba(30,58,110,0.22),transparent_70%),radial-gradient(ellipse_at_center,#13233f,var(--background)_75%)]",
+          "bg-[radial-gradient(ellipse_70%_55%_at_85%_10%,rgba(217,120,42,0.20),transparent_65%),radial-gradient(ellipse_60%_60%_at_0%_100%,rgba(150,70,35,0.22),transparent_70%),radial-gradient(ellipse_at_center,#1c1612,var(--background)_75%)]",
         )}
       >
         {/* Floating photo collage */}
@@ -202,7 +202,7 @@ export function Hero() {
                 <button
                   type="button"
                   onClick={() => openLead("project")}
-                  className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-8 font-semibold text-accent-foreground shadow-[0_18px_40px_-14px_rgba(201,164,92,0.7)] transition-colors hover:bg-foreground sm:w-auto"
+                  className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-8 font-semibold text-accent-foreground shadow-[0_18px_40px_-14px_rgba(217,120,42,0.7)] transition-colors hover:bg-foreground sm:w-auto"
                 >
                   {lead.startProject}
                   <ArrowRight
@@ -385,7 +385,7 @@ function CollagePhoto({
           preload={index === 0}
         />
         {/* Navy grade + gold hairline so mixed photos read as one set */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-[rgba(201,164,92,0.08)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-[rgba(217,120,42,0.08)]" />
         <div className="absolute inset-0 rounded-[inherit] ring-1 ring-gold/30 ring-inset" />
       </ImageReveal>
     </motion.div>

@@ -81,7 +81,7 @@ export function VideoStories() {
                 aria-disabled={!src}
                 aria-label={`${story.title}${src ? ` — ${videos.play}` : ` — ${videos.comingSoon}`}`}
                 className={cn(
-                  "group relative overflow-hidden rounded-3xl text-left text-foreground shadow-[0_40px_80px_-40px_rgba(6,12,26,0.6)]",
+                  "group relative overflow-hidden rounded-3xl text-left text-foreground shadow-[0_40px_80px_-40px_rgba(20,16,13,0.6)]",
                   src ? "cursor-pointer" : "cursor-default",
                   story.className,
                 )}

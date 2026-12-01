@@ -251,7 +251,7 @@ export function HospiverseSection() {
                 <Magnetic className="mt-7 block">
                   <button
                     type="submit"
-                    className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-8 font-semibold text-accent-foreground shadow-[0_18px_40px_-14px_rgba(201,164,92,0.6)] transition-colors hover:bg-foreground"
+                    className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-8 font-semibold text-accent-foreground shadow-[0_18px_40px_-14px_rgba(217,120,42,0.6)] transition-colors hover:bg-foreground"
                   >
                     {h.submit}
                     <Send
@@ -305,7 +305,7 @@ function Orbits() {
       aria-hidden="true"
       className="pointer-events-none absolute top-[12%] -right-[28rem] md:-right-[22rem]"
     >
-      <div className="absolute size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(201,164,92,0.14),transparent)]" />
+      <div className="absolute size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,120,42,0.14),transparent)]" />
       {rings.map((ring) => (
         <div
           key={ring.size}
@@ -318,7 +318,7 @@ function Orbits() {
         >
           <span
             className={cn(
-              "absolute top-1/2 -left-1 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_14px_3px_rgba(220,192,138,0.55)]",
+              "absolute top-1/2 -left-1 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_14px_3px_rgba(207,162,94,0.55)]",
               ring.dot,
             )}
           />

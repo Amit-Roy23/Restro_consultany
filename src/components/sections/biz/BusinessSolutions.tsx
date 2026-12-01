@@ -142,7 +142,7 @@ export function BusinessSolutions() {
                     onClick={() => choose(index)}
                     aria-pressed={selected}
                     className={cn(
-                      "group relative flex h-full w-full flex-col gap-5 overflow-hidden rounded-2xl border bg-surface/70 p-6 text-left transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(201,164,92,0.5)]",
+                      "group relative flex h-full w-full flex-col gap-5 overflow-hidden rounded-2xl border bg-surface/70 p-6 text-left transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(217,120,42,0.5)]",
                       selected ? "border-accent" : "border-border hover:border-accent/60",
                     )}
                   >
@@ -267,7 +267,7 @@ export function BusinessSolutions() {
                     className={cn(
                       "relative flex h-full flex-col gap-6 rounded-3xl p-7 md:p-8",
                       featured
-                        ? "bg-background text-foreground shadow-[0_40px_80px_-30px_rgba(6,12,26,0.6)] ring-2 ring-accent"
+                        ? "bg-background text-foreground shadow-[0_40px_80px_-30px_rgba(20,16,13,0.6)] ring-2 ring-accent"
                         : "border border-background/10 bg-paper",
                     )}
                   >
