@@ -956,6 +956,16 @@ export const en = {
       yourBrand: "Your brand, next?",
       cta: "Let's talk",
     },
+    dahi: {
+      label: "Resto Team",
+      title: "Team Dimaag Ka Dahi",
+      intro:
+        "The crew behind every opening — chefs, service teams and the people who make it happen, from Kolkata to the Gulf.",
+      close: "Close",
+      prev: "Previous photo",
+      next: "Next photo",
+      open: "Open photo",
+    },
     team: {
       label: "Our team",
       title: "The faces behind Resto",

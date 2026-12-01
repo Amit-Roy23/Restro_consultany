@@ -552,6 +552,16 @@ const biz: Messages["biz"] = {
     yourBrand: "पुढचा तुमचा ब्रँड?",
     cta: "बोलूया",
   },
+  dahi: {
+    label: "Resto टीम",
+    title: "Team Dimaag Ka Dahi",
+    intro:
+      "प्रत्येक ओपनिंगमागची टीम — शेफ, सर्व्हिस टीम आणि ते लोक जे हे घडवून आणतात, कोलकात्यापासून आखातापर्यंत.",
+    close: "बंद करा",
+    prev: "मागील फोटो",
+    next: "पुढील फोटो",
+    open: "फोटो उघडा",
+  },
   team: {
     label: "आमची टीम",
     title: "Resto मागचे चेहरे",

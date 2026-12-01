@@ -572,6 +572,16 @@ const biz: Messages["biz"] = {
     yourBrand: "পিছৰটো আপোনাৰ ব্ৰেণ্ড?",
     cta: "কথা পাতোঁ",
   },
+  dahi: {
+    label: "Resto দল",
+    title: "Team Dimaag Ka Dahi",
+    intro:
+      "প্ৰতিটো উদ্বোধনৰ আঁৰৰ দল — শ্বেফ, সেৱা দল আৰু যিসকলে ইয়াক সম্ভৱ কৰে, কলকাতাৰ পৰা উপসাগৰলৈ।",
+    close: "বন্ধ কৰক",
+    prev: "আগৰ ফটো",
+    next: "পিছৰ ফটো",
+    open: "ফটো খোলক",
+  },
   team: {
     label: "আমাৰ দল",
     title: "Resto ৰ আঁৰৰ মুখবোৰ",
