@@ -39,7 +39,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
-          className="group fixed right-6 bottom-24 z-40 grid size-12 place-items-center rounded-full bg-background/80 text-foreground shadow-[0_15px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md md:right-[2.3rem] md:bottom-28"
+          className="group fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-background/80 text-foreground shadow-[0_15px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md md:right-8 md:bottom-8"
         >
           <svg
             viewBox="0 0 56 56"
