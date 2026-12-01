@@ -532,7 +532,11 @@ const biz: Messages["biz"] = {
     title: "Resto ਦੇ ਪਿੱਛੇ ਦੇ ਚਿਹਰੇ",
     intro:
       "ਅਸਲੀ ਸ਼ੈੱਫ ਅਤੇ ਤਜਰਬੇਕਾਰ ਆਪਰੇਟਰ — ਪਹਿਲੀ ਯੋਜਨਾ ਤੋਂ ਲੈ ਕੇ ਭੀੜ ਭਰੀ ਓਪਨਿੰਗ ਨਾਈਟ ਤੱਕ ਤੁਹਾਡੀ ਕਿਚਨ ਵਿੱਚ ਤੁਹਾਡੇ ਨਾਲ ਖੜ੍ਹੇ ਲੋਕ।",
-    roles: { corporateChef: "Resto ਕਾਰਪੋਰੇਟ ਸ਼ੈੱਫ", director: "ਡਾਇਰੈਕਟਰ" },
+    roles: {
+      cofounder: "Resto ਸਹਿ-ਸੰਸਥਾਪਕ",
+      corporateChef: "Resto ਕਾਰਪੋਰੇਟ ਸ਼ੈੱਫ",
+      director: "ਡਾਇਰੈਕਟਰ",
+    },
   },
 };
 

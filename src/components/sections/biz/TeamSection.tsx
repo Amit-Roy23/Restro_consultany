@@ -67,13 +67,14 @@ export function TeamSection({ number }: { number?: number }) {
           </Reveal>
         </div>
 
-        <ul className="mt-20 grid gap-20 md:grid-cols-2 md:gap-10 lg:grid-cols-12">
+        <ul className="mt-20 grid gap-20 md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-12">
           {team.members.map((member, index) => (
             <li
               key={member.image.src}
               className={cn(
-                "lg:col-span-4",
-                index % 2 === 0 ? "lg:col-start-2" : "md:mt-32 lg:col-start-8 lg:mt-48",
+                // Staggered: the middle portrait sits lower on wide screens.
+                index % 2 === 1 && "md:mt-32",
+                index % 3 === 1 ? "lg:mt-28" : "lg:mt-0",
               )}
             >
               <PortraitCard member={member} index={index} />

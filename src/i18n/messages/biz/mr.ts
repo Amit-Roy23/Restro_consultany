@@ -557,7 +557,11 @@ const biz: Messages["biz"] = {
     title: "Resto मागचे चेहरे",
     intro:
       "खरे शेफ आणि अनुभवी ऑपरेटर — पहिल्या योजनेपासून गर्दीच्या ओपनिंग नाईटपर्यंत तुमच्या किचनमध्ये तुमच्यासोबत उभे राहणारे लोक.",
-    roles: { corporateChef: "Resto कॉर्पोरेट शेफ", director: "संचालक" },
+    roles: {
+      cofounder: "Resto सह-संस्थापक",
+      corporateChef: "Resto कॉर्पोरेट शेफ",
+      director: "संचालक",
+    },
   },
 };
 

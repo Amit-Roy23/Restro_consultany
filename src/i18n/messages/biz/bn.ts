@@ -587,7 +587,11 @@ const biz: Messages["biz"] = {
     title: "Resto-র পেছনের মুখগুলো",
     intro:
       "আসল শেফ আর অভিজ্ঞ অপারেটর — যাঁরা প্রথম পরিকল্পনা থেকে ভিড়ে ঠাসা উদ্বোধনী রাত পর্যন্ত আপনার রান্নাঘরে আপনার পাশে থাকবেন।",
-    roles: { corporateChef: "Resto কর্পোরেট শেফ", director: "পরিচালক" },
+    roles: {
+      cofounder: "Resto সহ-প্রতিষ্ঠাতা",
+      corporateChef: "Resto কর্পোরেট শেফ",
+      director: "পরিচালক",
+    },
   },
 };
 

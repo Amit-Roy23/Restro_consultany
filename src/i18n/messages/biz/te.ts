@@ -529,7 +529,11 @@ const biz: Messages["biz"] = {
     title: "Resto వెనుక ఉన్న ముఖాలు",
     intro:
       "నిజమైన చెఫ్‌లు, అనుభవజ్ఞులైన ఆపరేటర్లు — మొదటి ప్లాన్ నుండి కిటకిటలాడే ఓపెనింగ్ నైట్ వరకు మీ కిచెన్‌లో మీతో నిలబడేవారు.",
-    roles: { corporateChef: "Resto కార్పొరేట్ చెఫ్", director: "డైరెక్టర్" },
+    roles: {
+      cofounder: "Resto సహ-వ్యవస్థాపకురాలు",
+      corporateChef: "Resto కార్పొరేట్ చెఫ్",
+      director: "డైరెక్టర్",
+    },
   },
 };
 

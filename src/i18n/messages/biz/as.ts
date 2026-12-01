@@ -577,7 +577,11 @@ const biz: Messages["biz"] = {
     title: "Resto ৰ আঁৰৰ মুখবোৰ",
     intro:
       "প্ৰকৃত শ্বেফ আৰু অভিজ্ঞ অপাৰেটৰ — প্ৰথম পৰিকল্পনাৰ পৰা ভিৰেৰে ভৰা উদ্বোধনী নিশালৈকে আপোনাৰ কিচেনত আপোনাৰ লগত থিয় দিয়া মানুহ।",
-    roles: { corporateChef: "Resto কৰ্প'ৰেট শ্বেফ", director: "সঞ্চালক" },
+    roles: {
+      cofounder: "Resto সহ-প্ৰতিষ্ঠাপক",
+      corporateChef: "Resto কৰ্প'ৰেট শ্বেফ",
+      director: "সঞ্চালক",
+    },
   },
 };
 

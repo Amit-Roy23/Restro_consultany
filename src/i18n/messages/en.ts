@@ -961,7 +961,11 @@ export const en = {
       title: "The faces behind Resto",
       intro:
         "Real chefs and seasoned operators — the people who'll stand in your kitchen with you, from the first plan to a packed opening night.",
-      roles: { corporateChef: "Resto Corporate Chef", director: "Director" },
+      roles: {
+        cofounder: "Resto Co-founder",
+        corporateChef: "Resto Corporate Chef",
+        director: "Director",
+      },
     },
   },
 };

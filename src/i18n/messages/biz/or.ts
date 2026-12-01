@@ -541,7 +541,11 @@ const biz: Messages["biz"] = {
     title: "Resto ପଛର ଚେହେରା",
     intro:
       "ପ୍ରକୃତ ସେଫ୍ ଓ ଅଭିଜ୍ଞ ଅପରେଟର — ପ୍ରଥମ ଯୋଜନାରୁ ଭିଡ଼ ଭରା ଉଦ୍ଘାଟନୀ ରାତି ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ କିଚେନ୍‌ରେ ଆପଣଙ୍କ ସହ ଠିଆ ହେଉଥିବା ଲୋକ।",
-    roles: { corporateChef: "Resto କର୍ପୋରେଟ୍ ସେଫ୍", director: "ନିର୍ଦ୍ଦେଶକ" },
+    roles: {
+      cofounder: "Resto ସହ-ପ୍ରତିଷ୍ଠାତା",
+      corporateChef: "Resto କର୍ପୋରେଟ୍ ସେଫ୍",
+      director: "ନିର୍ଦ୍ଦେଶକ",
+    },
   },
 };
 
