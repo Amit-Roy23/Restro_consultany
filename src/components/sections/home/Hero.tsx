@@ -182,7 +182,9 @@ export function Hero() {
             </motion.h1>
 
             <Reveal delay={0.55} className="mt-6 max-w-2xl">
-              <p className="text-base text-pretty text-foreground/90 md:text-lg">{description}</p>
+              <p className="text-base text-pretty text-foreground/90 md:text-lg">
+                {description}
+              </p>
             </Reveal>
 
             <Reveal
@@ -415,7 +417,6 @@ function Backdrop({
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       {/* Luxury hospitality film, shown in its own colours */}
       <BackgroundFilm play={play} />
-
 
       {/* Architectural grid */}
       <motion.div
@@ -739,18 +740,28 @@ function BackgroundFilm({ play }: { play: boolean }) {
   const reduceMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
 
+  // Full HD on larger screens, a lighter 720p file on phones. Nothing is
+  // chosen during server render, so only one file is ever downloaded.
+  const hydrated = useMediaQuery("all");
+  const wide = useMediaQuery("(min-width: 768px)");
+  const src = hydrated
+    ? wide
+      ? "/videos/home-bg.mp4"
+      : "/videos/home-bg-mobile.mp4"
+    : undefined;
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !src) return;
     if (play && !reduceMotion) el.play().catch(() => {});
     else el.pause();
-  }, [play, reduceMotion]);
+  }, [play, reduceMotion, src]);
 
   return (
     <div className="absolute inset-0 overflow-hidden">
       <motion.video
         ref={ref}
-        src="/videos/home-bg.mp4"
+        src={src}
         poster="/videos/home-bg-poster.jpg"
         muted
         loop
