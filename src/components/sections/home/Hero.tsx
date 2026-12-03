@@ -207,7 +207,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => openLead("consult")}
-                className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full border border-foreground/25 bg-foreground/[0.04] px-8 font-semibold text-foreground backdrop-blur-md transition-colors hover:border-accent hover:text-accent sm:w-auto"
+                className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full border border-foreground/25 bg-foreground/[0.04] px-8 font-semibold text-foreground backdrop-blur-md transition-colors hover:border-accent hover:text-accent max-md:bg-background/55 max-md:backdrop-blur-none sm:w-auto"
               >
                 <span className="relative flex size-2.5">
                   <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping" />
@@ -219,7 +219,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.8} className="mt-6 flex flex-col items-center gap-2">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-foreground/10 bg-background/50 py-2 pr-5 pl-3 text-sm text-foreground/85 backdrop-blur-md">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-foreground/10 bg-background/50 py-2 pr-5 pl-3 text-sm text-foreground/85 backdrop-blur-md max-md:bg-background/70 max-md:backdrop-blur-none">
                 <span className="grid size-7 place-items-center rounded-full bg-accent/15 text-accent">
                   <Languages className="size-4" aria-hidden="true" />
                 </span>
@@ -504,7 +504,7 @@ const PLACES = [
 function PlacesTicker({ label }: { label: string }) {
   const row = [...PLACES, ...PLACES];
   return (
-    <div className="relative flex shrink-0 items-center gap-6 border-t border-foreground/10 bg-background/40 py-3.5 backdrop-blur-sm">
+    <div className="relative flex shrink-0 items-center gap-6 border-t border-foreground/10 bg-background/40 py-3.5 backdrop-blur-sm max-md:bg-background/80 max-md:backdrop-blur-none">
       <span className="hidden shrink-0 items-center gap-2 pl-6 eyebrow text-[0.6rem] text-muted md:flex lg:pl-10">
         <span className="relative h-6 w-px overflow-hidden bg-foreground/15">
           <span className="absolute inset-0 animate-scroll-cue bg-accent motion-reduce:animate-none" />
@@ -735,43 +735,110 @@ function CountUp({ value, play }: { value: string; play: boolean }) {
   );
 }
 
-/** Muted looping hotel film behind the hero, in its own colours. */
+/** Video files for the hero film. Portrait phones get a dedicated 9:16 cut. */
+const FILM = {
+  landscape: {
+    poster: "/videos/home-bg-poster.jpg",
+    sources: [{ src: "/videos/home-bg.mp4", type: 'video/mp4; codecs="avc1.640028"' }],
+  },
+  portrait: {
+    poster: "/videos/home-bg-portrait-poster.jpg",
+    // Best first: HEVC (iPhone, many Androids), VP9 (Android Chrome), H.264 fallback.
+    sources: [
+      { src: "/videos/home-bg-portrait-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
+      { src: "/videos/home-bg-portrait-vp9.webm", type: 'video/webm; codecs="vp9"' },
+      { src: "/videos/home-bg-portrait.mp4", type: 'video/mp4; codecs="avc1.640028"' },
+    ],
+  },
+};
+
+type NetworkInformation = { saveData?: boolean; effectiveType?: string };
+
+/** Pick the best playable file for this screen and browser (client only). */
+function chooseFilm(portrait: boolean) {
+  const set = portrait ? FILM.portrait : FILM.landscape;
+  const connection = (navigator as Navigator & { connection?: NetworkInformation })
+    .connection;
+  // Data saver or a very slow connection: keep the still image only.
+  if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) {
+    return { poster: set.poster, src: undefined };
+  }
+  const probe = document.createElement("video");
+  const source =
+    set.sources.find((item) => probe.canPlayType(item.type) !== "") ??
+    set.sources[set.sources.length - 1]!;
+  return { poster: set.poster, src: source.src };
+}
+
+/**
+ * Muted looping hotel film behind the hero, in its own colours.
+ * - Portrait screens get a 9:16 cut (sharp, nothing stretched); landscape
+ *   screens get the Full HD 16:9 file. Only one file is ever downloaded.
+ * - Decoding pauses whenever the hero is off screen or the tab is hidden,
+ *   so scrolling the rest of the page stays smooth.
+ * - Fades in only once real frames are playing (no black flash).
+ */
 function BackgroundFilm({ play }: { play: boolean }) {
   const reduceMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
-
-  // Full HD on larger screens, a lighter 720p file on phones. Nothing is
-  // chosen during server render, so only one file is ever downloaded.
+  const box = useRef<HTMLDivElement>(null);
   const hydrated = useMediaQuery("all");
-  const wide = useMediaQuery("(min-width: 768px)");
-  const src = hydrated
-    ? wide
-      ? "/videos/home-bg.mp4"
-      : "/videos/home-bg-mobile.mp4"
-    : undefined;
+  const portrait = useMediaQuery("(max-aspect-ratio: 1/1)");
+  const film = hydrated ? chooseFilm(portrait) : null;
+  const [visible, setVisible] = useState(true);
+  const [ready, setReady] = useState(false);
 
+  // Is the hero on screen?
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0.01 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Play only when it matters.
   useEffect(() => {
     const el = ref.current;
-    if (!el || !src) return;
-    if (play && !reduceMotion) el.play().catch(() => {});
-    else el.pause();
-  }, [play, reduceMotion, src]);
+    if (!el || !film?.src) return;
+    const sync = () => {
+      if (play && visible && !reduceMotion && !document.hidden) {
+        el.play().catch(() => {});
+      } else {
+        el.pause();
+      }
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, [play, visible, reduceMotion, film?.src]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      <motion.video
-        ref={ref}
-        src={src}
-        poster="/videos/home-bg-poster.jpg"
-        muted
-        loop
-        playsInline
-        preload="auto"
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={play ? { opacity: 1, scale: 1 } : undefined}
-        transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 size-full object-cover"
-      />
+    <div
+      ref={box}
+      className="absolute inset-0 overflow-hidden bg-cover bg-center"
+      style={film ? { backgroundImage: `url(${film.poster})` } : undefined}
+    >
+      {film?.src && (
+        <video
+          key={film.src}
+          ref={ref}
+          src={film.src}
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          preload="metadata"
+          onPlaying={() => setReady(true)}
+          className={cn(
+            "absolute inset-0 size-full object-cover transition-opacity duration-1000",
+            ready ? "opacity-100" : "opacity-0",
+          )}
+        />
+      )}
       {/* Light neutral shade at the edges only, so the film keeps its colours */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_75%,rgba(0,0,0,0.55)_100%)]" />
       {/* Soft shade behind the centred text */}

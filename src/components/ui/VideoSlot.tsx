@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 import type { ImageAsset } from "@/types";
@@ -26,19 +28,7 @@ export function VideoSlot({
   className,
 }: VideoSlotProps) {
   if (src) {
-    return (
-      <video
-        className={cn("h-full w-full object-cover", className)}
-        src={src}
-        poster={poster?.src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={poster?.alt}
-      />
-    );
+    return <LoopingVideo src={src} poster={poster} className={className} />;
   }
 
   if (fallback) return <div className={cn("h-full w-full", className)}>{fallback}</div>;
@@ -54,5 +44,55 @@ export function VideoSlot({
         className="object-cover"
       />
     </div>
+  );
+}
+
+/** Muted loop that only decodes while on screen and the tab is visible. */
+function LoopingVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster?: ImageAsset;
+  className?: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let onScreen = false;
+    const sync = () => {
+      if (onScreen && !document.hidden) el.play().catch(() => {});
+      else el.pause();
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = Boolean(entry?.isIntersecting);
+        sync();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className={cn("h-full w-full object-cover", className)}
+      src={src}
+      poster={poster?.src}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={poster?.alt}
+    />
   );
 }
