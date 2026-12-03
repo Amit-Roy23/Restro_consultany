@@ -114,7 +114,7 @@ export function Hero() {
         >
           <Container className="hero-legible relative flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-height)+2rem)] pb-10 text-center md:pt-[calc(var(--nav-height)+2.5rem)] lg:pb-8">
             <Reveal delay={0.05}>
-              <p className="flex items-center justify-center gap-3 eyebrow text-[0.65rem] text-foreground/70 md:text-xs">
+              <p className="inline-flex items-center justify-center gap-3 rounded-full bg-black/45 px-4 py-2 eyebrow text-[0.65rem] text-white md:px-5 md:text-xs">
                 <span
                   aria-hidden="true"
                   className="hidden h-px w-12 bg-gradient-to-r from-transparent to-accent/70 sm:block"
@@ -182,7 +182,7 @@ export function Hero() {
             </motion.h1>
 
             <Reveal delay={0.55} className="mt-6 max-w-2xl">
-              <p className="text-base text-pretty text-foreground/90 md:text-lg">
+              <p className="text-base leading-relaxed font-medium text-pretty text-white md:text-lg">
                 {description}
               </p>
             </Reveal>
@@ -226,17 +226,19 @@ export function Hero() {
                 <span>{lead.languagesLead}</span>
                 <RotatingLanguage play={done && !reduceMotion} />
               </p>
-              <p className="max-w-sm text-xs text-foreground/80">{lead.languagesNote}</p>
+              <p className="max-w-md rounded-2xl bg-black/40 px-3 py-1 text-xs text-white/95">
+                {lead.languagesNote}
+              </p>
             </Reveal>
 
             <Reveal
               delay={0.85}
               className="mt-8 w-full max-w-xl [@media(min-width:1024px)_and_(max-height:820px)]:hidden"
             >
-              <dl className="grid grid-cols-3 divide-x divide-foreground/10 border-y border-foreground/10">
+              <dl className="grid grid-cols-3 divide-x divide-white/15 overflow-hidden rounded-2xl border border-white/15 bg-black/45">
                 {stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col-reverse gap-1 px-2 py-4">
-                    <dt className="eyebrow text-muted">{stat.label}</dt>
+                    <dt className="eyebrow text-white/85">{stat.label}</dt>
                     <dd className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
                       <CountUp value={stat.value} play={done} />
                     </dd>
@@ -421,7 +423,7 @@ function Backdrop({
       {/* Architectural grid */}
       <motion.div
         style={animate ? { y: gridY, scale: gridScale, opacity: fade } : undefined}
-        className="absolute -inset-x-10 -inset-y-20 bg-[linear-gradient(to_right,rgba(243,237,228,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,237,228,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,black,transparent)] [background-size:72px_72px] md:[background-size:96px_96px]"
+        className="absolute -inset-x-10 -inset-y-20 bg-[linear-gradient(to_right,rgba(243,237,228,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,237,228,0.03)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,black,transparent)] [background-size:72px_72px] md:[background-size:96px_96px]"
       />
       {/* Two "plan" circles, like a compass on a drawing */}
       <motion.svg
@@ -442,7 +444,7 @@ function Backdrop({
           cy="500"
           r="470"
           fill="none"
-          stroke="rgba(243,237,228,0.08)"
+          stroke="rgba(243,237,228,0.05)"
           strokeWidth="1"
           strokeDasharray="2 10"
           className="origin-center motion-safe:animate-[spin_120s_linear_infinite]"
@@ -462,7 +464,7 @@ function Backdrop({
         style={animate ? { opacity: fade } : undefined}
         className="absolute inset-y-0 left-6 hidden items-center xl:flex"
       >
-        <span className="flex rotate-180 items-center gap-4 eyebrow text-[0.65rem] text-foreground/40 [writing-mode:vertical-rl]">
+        <span className="flex rotate-180 items-center gap-4 eyebrow text-[0.65rem] text-white/75 [writing-mode:vertical-rl]">
           <span className="h-16 w-px bg-foreground/20" />
           Est. 2011
         </span>
@@ -471,7 +473,7 @@ function Backdrop({
         style={animate ? { opacity: fade } : undefined}
         className="absolute inset-y-0 right-6 hidden items-center xl:flex"
       >
-        <span className="flex items-center gap-4 eyebrow text-[0.65rem] text-foreground/40 [writing-mode:vertical-rl]">
+        <span className="flex items-center gap-4 eyebrow text-[0.65rem] text-white/75 [writing-mode:vertical-rl]">
           Resto Consultancy
           <span className="h-16 w-px bg-foreground/20" />
         </span>
@@ -504,8 +506,8 @@ const PLACES = [
 function PlacesTicker({ label }: { label: string }) {
   const row = [...PLACES, ...PLACES];
   return (
-    <div className="relative flex shrink-0 items-center gap-6 border-t border-foreground/10 bg-background/40 py-3.5 backdrop-blur-sm max-md:bg-background/80 max-md:backdrop-blur-none">
-      <span className="hidden shrink-0 items-center gap-2 pl-6 eyebrow text-[0.6rem] text-muted md:flex lg:pl-10">
+    <div className="relative flex shrink-0 items-center gap-6 border-t border-foreground/10 bg-black/60 py-3.5 backdrop-blur-sm max-md:bg-black/75 max-md:backdrop-blur-none">
+      <span className="hidden shrink-0 items-center gap-2 pl-6 eyebrow text-[0.6rem] text-white/80 md:flex lg:pl-10">
         <span className="relative h-6 w-px overflow-hidden bg-foreground/15">
           <span className="absolute inset-0 animate-scroll-cue bg-accent motion-reduce:animate-none" />
         </span>
@@ -519,7 +521,7 @@ function PlacesTicker({ label }: { label: string }) {
           {row.map((place, index) => (
             <span
               key={`${place}-${index}`}
-              className="flex items-center gap-8 font-display text-sm tracking-[0.18em] text-foreground/45 uppercase"
+              className="flex items-center gap-8 font-display text-sm tracking-[0.18em] text-white/80 uppercase"
             >
               {place}
               <span className="size-1 rotate-45 bg-accent/60" />
@@ -694,7 +696,7 @@ function Chip({
           scale: { duration: 0.9, delay: 1.2 + index * 0.12 },
           y: { duration: 5 + index * 0.6, repeat: Infinity, ease: "easeInOut", delay: 2 },
         }}
-        className="inline-flex items-center gap-2.5 rounded-full border border-foreground/12 bg-foreground/[0.04] py-2 pr-4 pl-2 text-sm text-foreground/80 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md"
+        className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/50 py-2 pr-4 pl-2 text-sm text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md"
       >
         <span className="grid size-7 place-items-center rounded-full bg-accent/15 text-accent">
           <Icon className="size-3.5" aria-hidden="true" />
@@ -842,7 +844,7 @@ function BackgroundFilm({ play }: { play: boolean }) {
       {/* Light neutral shade at the edges only, so the film keeps its colours */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_75%,rgba(0,0,0,0.55)_100%)]" />
       {/* Soft shade behind the centred text */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_42%_at_50%_50%,rgba(0,0,0,0.38),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_58%_55%_at_50%_48%,rgba(0,0,0,0.55),rgba(0,0,0,0.2)_60%,transparent_85%)] max-md:bg-[radial-gradient(ellipse_95%_60%_at_50%_45%,rgba(0,0,0,0.55),rgba(0,0,0,0.25)_65%,transparent)]" />
     </div>
   );
 }
