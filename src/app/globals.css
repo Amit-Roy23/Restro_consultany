@@ -234,6 +234,11 @@
       0 1px 2px rgba(0, 0, 0, 0.55),
       0 4px 24px rgba(0, 0, 0, 0.55);
   }
+  /* Gradient (clipped) text: a text-shadow would show through, so use a filter. */
+  .hero-legible h1 em {
+    text-shadow: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  }
 
   /* Hospiverse map: pulsing market pins and the India hub ring. */
   .hv-pulse {
