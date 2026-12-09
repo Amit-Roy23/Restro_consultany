@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
+import Link from "next/link";
 import { type FormEvent, type RefObject, useEffect, useId } from "react";
 
 import { siteConfig } from "@/config/site";
@@ -274,7 +275,16 @@ export function LeadDialog({
           <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
             <p className="flex items-start gap-2 text-sm text-muted md:max-w-xs">
               <Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {lead.mailHint}
+              <span>
+                {lead.mailHint}{" "}
+                <span className="mt-1 block text-xs">
+                  {lead.consent}{" "}
+                  <Link href="/privacy" className="text-accent underline-offset-4 hover:underline">
+                    {lead.privacy}
+                  </Link>
+                  .
+                </span>
+              </span>
             </p>
             <button
               type="submit"

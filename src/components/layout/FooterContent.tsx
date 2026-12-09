@@ -1,5 +1,6 @@
 "use client";
 
+import { ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -128,6 +129,17 @@ export function FooterContent({ year }: { year: ReactNode }) {
             />
           </div>
         </div>
+
+        <Link
+          href="/#support"
+          className="inline-flex items-center gap-3 self-start rounded-full border border-gold/40 bg-black/30 py-1.5 pr-5 pl-1.5 text-sm text-foreground/90 transition-colors hover:border-gold max-sm:flex-col max-sm:items-start max-sm:gap-2 max-sm:rounded-2xl max-sm:p-3"
+        >
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-accent px-3 py-1 font-semibold whitespace-nowrap text-black">
+            <ShieldCheck className="size-4" aria-hidden="true" />
+            {biz.support.badge}
+          </span>
+          {biz.support.footer}
+        </Link>
 
         <div className="flex flex-col gap-6 border-t border-foreground/15 pt-6 text-xs text-foreground/70 md:flex-row md:items-center md:justify-between">
           <p>

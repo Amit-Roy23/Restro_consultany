@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Food & beverage consultants for restaurants, hotels and cloud kitchens.",
   description:
     "Resto Consultancy sets up fully functional food & beverage businesses — restaurants, hotels, banquets and cloud kitchens — from kitchen layout and menu planning to SOPs, staffing and handover.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.restoconsultancy.com",
   foundedYear: 2011,
   contact: {
     email: "restoconsultancyofficial@gmail.com",

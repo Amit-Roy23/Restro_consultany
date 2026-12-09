@@ -14,31 +14,34 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { siteConfig } from "@/config/site";
 import { bootScript } from "@/lib/bootScript";
 import { fontVariables } from "@/lib/fonts";
+import { SEO_DESCRIPTION, SEO_KEYWORDS, structuredData } from "@/lib/seo";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `Restaurant Consultants in Kolkata & India | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: SEO_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
+  alternates: { canonical: "/" },
   applicationName: siteConfig.name,
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "/",
     siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Restaurant, Cloud Kitchen & Hotel F&B Consultants`,
+    description: SEO_DESCRIPTION,
     images: [{ url: "/images/team/hospitality-team.jpg", width: 1022, height: 637 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Restaurant, Cloud Kitchen & Hotel F&B Consultants`,
+    description: SEO_DESCRIPTION,
   },
 };
 
@@ -55,6 +58,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="flex min-h-svh flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <LanguageProvider>
           <SkipLink />
           <MotionProvider>
