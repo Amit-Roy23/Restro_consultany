@@ -21,6 +21,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * "Launch diary": real photos from recent launches, told in the order a
  * launch happens (branding → training → recipe trials → food shoot →
  * handover), ending on the 6 months of free support that follows.
+ * One photo per moment, each cropped to a fixed ratio, in an even grid.
  * Hovering or tapping a stage highlights its photos; photos open full size.
  */
 export function LaunchDiary() {
@@ -67,6 +68,21 @@ export function LaunchDiary() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, step]);
+
+  // The support card fills whatever is left of the last grid row.
+  const cellsAt = (mobile: boolean) =>
+    photos.reduce(
+      (sum, photo) => sum + (photo.tall || (mobile && photo.wideOnMobile) ? 2 : 1),
+      0,
+    );
+  const fill = (columns: number, cells: number) =>
+    columns - (cells % columns || columns) || columns;
+  const SPAN = { 1: "col-span-1", 2: "col-span-2", 3: "col-span-3" } as const;
+  const MD_SPAN = { 1: "md:col-span-1", 2: "md:col-span-2", 3: "md:col-span-3" } as const;
+  const supportSpan = {
+    mobile: SPAN[fill(2, cellsAt(true)) as 1 | 2],
+    desktop: MD_SPAN[fill(project.columns, cellsAt(false)) as 1 | 2 | 3],
+  };
 
   const current = open === null ? null : photos[open]!;
   const caption = (stage: LaunchStage) => `${stageNumber(stage)} · ${t.stages[stage]}`;
@@ -142,11 +158,18 @@ export function LaunchDiary() {
                   <button
                     type="button"
                     aria-pressed={focus === stage}
-                    onMouseEnter={() => setFocus(stage)}
-                    onMouseLeave={() => setFocus(null)}
-                    onFocus={() => setFocus(stage)}
-                    onBlur={() => setFocus(null)}
-                    onClick={() => setFocus((value) => (value === stage ? null : stage))}
+                    // Hover previews with a mouse only; on touch a tap toggles.
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setFocus(stage);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === "mouse") setFocus(null);
+                    }}
+                    onClick={(event) => {
+                      // A mouse already previewed it on hover; taps and keys toggle.
+                      if ((event.nativeEvent as PointerEvent).pointerType === "mouse") return;
+                      setFocus((value) => (value === stage ? null : stage));
+                    }}
                     className={cn(
                       "rounded-full border px-3.5 py-1.5 transition-colors",
                       focus === stage
@@ -173,14 +196,24 @@ export function LaunchDiary() {
               </li>
             </ol>
 
-            {/* Photos (masonry), in launch order */}
-            <ul className="mt-10 columns-2 gap-3 md:columns-3 md:gap-4">
+            {/* Photos in an even grid, in launch order. Normal photos are 4:3,
+                tall ones (2:3) span two rows, and the support card fills the
+                rest of the last row so there are never gaps. */}
+            <ul
+              className={cn(
+                "mt-10 grid grid-cols-2 gap-3 md:gap-4",
+                project.columns === 3 && "md:grid-cols-3",
+              )}
+            >
               {photos.map((photo, index) => {
                 const dimmed = focus !== null && focus !== photo.stage;
                 return (
                   <motion.li
                     key={photo.src}
-                    className="mb-3 break-inside-avoid md:mb-4"
+                    className={cn(
+                      photo.tall ? "row-span-2" : "aspect-[4/3]",
+                      photo.wideOnMobile && "max-md:col-span-2",
+                    )}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
@@ -191,17 +224,20 @@ export function LaunchDiary() {
                       onClick={() => show(index)}
                       aria-label={`${dahi.open}: ${caption(photo.stage)}`}
                       className={cn(
-                        "group relative block w-full overflow-hidden rounded-2xl ring-1 ring-foreground/10 transition-[opacity,filter,box-shadow] duration-500 hover:shadow-[0_24px_50px_-20px_rgba(217,120,42,0.45)]",
+                        "group relative block size-full overflow-hidden rounded-2xl bg-surface ring-1 ring-foreground/10 transition-[opacity,filter,box-shadow] duration-500 hover:shadow-[0_24px_50px_-20px_rgba(217,120,42,0.45)]",
                         dimmed && "opacity-30 grayscale",
                       )}
                     >
                       <Image
                         src={photo.src}
                         alt={`${copy.name} — ${t.stages[photo.stage]}`}
-                        width={photo.width}
-                        height={photo.height}
-                        sizes="(min-width: 768px) 32vw, 50vw"
-                        className="h-auto w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        fill
+                        sizes={
+                          project.columns === 3
+                            ? "(min-width: 768px) 32vw, 50vw"
+                            : "(min-width: 768px) 48vw, 50vw"
+                        }
+                        className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                       />
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 pt-10 text-left text-xs font-medium text-white md:text-sm">
                         {caption(photo.stage)}
@@ -215,16 +251,16 @@ export function LaunchDiary() {
               })}
 
               {/* After the handover: the free support */}
-              <li className="mb-3 break-inside-avoid md:mb-4">
+              <li className={cn(supportSpan.mobile, supportSpan.desktop)}>
                 <Link
                   href="/#support"
-                  className="block rounded-2xl bg-gradient-to-br from-gold via-accent to-[#9a4a18] p-5 text-black md:p-6"
+                  className="flex size-full min-h-40 flex-col justify-end rounded-2xl bg-gradient-to-br from-gold via-accent to-[#9a4a18] p-5 text-black md:p-7"
                 >
                   <ShieldCheck className="size-7" aria-hidden="true" />
-                  <p className="mt-3 font-display text-xl leading-tight font-semibold md:text-2xl">
+                  <p className="mt-3 font-display text-xl leading-tight font-semibold md:text-3xl">
                     {t.next}
                   </p>
-                  <p className="mt-2 text-sm text-black/75">{t.nextBody}</p>
+                  <p className="mt-2 max-w-md text-sm text-black/75 md:text-base">{t.nextBody}</p>
                 </Link>
               </li>
             </ul>
