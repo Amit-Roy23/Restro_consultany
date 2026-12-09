@@ -18,6 +18,7 @@ import {
   Languages,
   LayoutGrid,
   MessageCircle,
+  ShieldCheck,
   Sofa,
   UtensilsCrossed,
 } from "lucide-react";
@@ -36,6 +37,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { VideoSlot } from "@/components/ui/VideoSlot";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { scrollToId } from "@/lib/smoothScroll";
 import { cn } from "@/lib/utils";
 import type { ImageAsset } from "@/types";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -215,6 +217,27 @@ export function Hero() {
                 </span>
                 {lead.freeConsultation}
                 <MessageCircle className="size-5" aria-hidden="true" />
+              </button>
+            </Reveal>
+
+            {/* The free-support promise, right under the calls to action */}
+            <Reveal delay={0.75} className="mt-5">
+              <button
+                type="button"
+                onClick={() => scrollToId("support")}
+                className="group inline-flex items-center gap-3 rounded-full border border-gold/50 bg-black/55 py-1.5 pr-4 pl-1.5 text-left text-sm text-white shadow-[0_0_0_4px_rgba(207,162,94,0.08)] transition-colors hover:border-gold max-sm:flex-col max-sm:gap-1.5 max-sm:rounded-2xl max-sm:px-3 max-sm:py-2.5 max-sm:text-center max-sm:text-xs"
+              >
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-accent px-3 py-1 font-semibold whitespace-nowrap text-black max-sm:text-sm">
+                  <ShieldCheck className="size-4" aria-hidden="true" />
+                  {biz.support.badge}
+                </span>
+                <span className="font-medium text-white/90 group-hover:text-white">
+                  {biz.support.heroLine}
+                </span>
+                <ArrowRight
+                  className="size-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5 max-sm:hidden"
+                  aria-hidden="true"
+                />
               </button>
             </Reveal>
 

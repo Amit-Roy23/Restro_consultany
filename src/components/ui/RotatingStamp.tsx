@@ -7,10 +7,13 @@ export function RotatingStamp({
   text,
   children,
   className,
+  fit = false,
 }: {
   text: string;
   children?: ReactNode;
   className?: string;
+  /** Stretch or squeeze the text so it runs exactly once round the ring. */
+  fit?: boolean;
 }) {
   const id = `stamp-${text.replace(/[^a-z0-9]/gi, "").slice(0, 16)}`;
   return (
@@ -24,7 +27,12 @@ export function RotatingStamp({
           <path id={id} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
         <text className="fill-current text-[15px] font-semibold tracking-[0.32em] uppercase">
-          <textPath href={`#${id}`}>{text}</textPath>
+          <textPath
+            href={`#${id}`}
+            {...(fit ? { textLength: 486, lengthAdjust: "spacing" } : {})}
+          >
+            {text}
+          </textPath>
         </text>
       </svg>
       <div className="relative">{children}</div>

@@ -18,8 +18,8 @@ export function buildNavigation(m: Messages) {
   const navCta: Cta = { label: m.nav.bookConsultation, href: "/contact" };
 
   const legalNav: NavItem[] = [
-    { label: m.nav.terms, href: "#" },
-    { label: m.nav.privacy, href: "#" },
+    { label: m.nav.terms, href: "/terms" },
+    { label: m.nav.privacy, href: "/privacy" },
   ];
 
   const menuPromo: MenuPromo = {

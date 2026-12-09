@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/sections/PageHeader";
+import { FocusAreas } from "@/components/sections/biz/FocusAreas";
+import { SupportPromise } from "@/components/sections/biz/SupportPromise";
 import { LicensingSection } from "@/components/sections/biz/LicensingSection";
 import { ManagementSection } from "@/components/sections/biz/ManagementSection";
 import { ManpowerSection } from "@/components/sections/biz/ManpowerSection";
@@ -9,8 +11,9 @@ import { Services } from "@/components/sections/home/Services";
 import { en } from "@/i18n/messages/en";
 
 export const metadata: Metadata = {
-  title: en.pages.services.label,
-  description: en.pages.services.intro,
+  title: "Restaurant, Cloud Kitchen & Hotel F&B Consultancy Services",
+  description: `${en.pages.services.intro} Restaurant consultants in Kolkata, cloud kitchen setup across India and hotel F&B consultancy — with 6 months of free support after launch.`,
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
@@ -18,9 +21,11 @@ export default function ServicesPage() {
     <>
       <PageHeader page="services" />
       <Services showCta={false} showHeading={false} turnkey />
+      <FocusAreas />
       <ManagementSection />
       <LicensingSection />
       <ManpowerSection />
+      <SupportPromise />
       <MottoBand />
     </>
   );
